@@ -10,6 +10,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+import numpy as np
+
 LAB = Path(__file__).resolve().parent
 ROOT = LAB.parent
 KERNEL = ("engine.py", "worlds.py", "study.py")
@@ -50,6 +52,20 @@ def compare(table):
     print(f"Matched {table.name} ({line - 1:,} data rows)")
 
 
+def check_first_office(path):
+    """Equal totals could hide offsetting gains and losses. Compare each search."""
+    with np.load(path, allow_pickle=False) as trials:
+        baseline = trials["ask_plan_hit"]
+        conditional = trials["ask_switch_hit"]
+        before = int(trials["ask_plan_nq"].sum())
+        after = int(trials["ask_switch_nq"].sum())
+    if not np.array_equal(baseline, conditional):
+        raise ValueError("First-office eligibility differed between the two question rules")
+    print(f"{baseline.size:,} simulated searches. {int(baseline.sum()):,} eligible first "
+          "offices under each rule. No per-search eligibility differences.")
+    print(f"Plan questions fell from {before:,} to {after:,} ({before - after:,} fewer).")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, help="New directory for both full simulations. "
@@ -70,6 +86,7 @@ def main():
         compare(target / "main/summary.csv")
         compare(target / "main/paired.csv")
         compare(target / "backups/slates.csv")
+        check_first_office(target / "main/trials.npz")
 
 
 if __name__ == "__main__":
