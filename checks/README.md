@@ -75,9 +75,13 @@ The last command requires Node 20 or newer and runs the Python client integratio
 - **interference.py** compares six blocks of 100 parent searches with or without a second client repeatedly running 1,000-world simulations. This is a small local contention test. The lab and app share a runtime.
 - **optional_model.py** validates fabricated examples of structured-output replies and demonstrates a negation failure. It makes no network calls and supplies no performance evidence for any language model.
 
-## Browser verification still required
+## Browser verification
 
-The local browser executable was absent in the research workspace. checks/browser.py is provided for a machine with Playwright and Chromium or WebKit. Neither browser has been verified. The optional Review Compass workflow runs both on manual dispatch. Test VoiceOver on a physical device separately. The initial CSS target is 320 CSS pixels with text enlargement, and controls around 46 CSS pixels at the default font size.
+[Review Compass on `1ea5435`](https://github.com/ec1dev/florence-compass/actions/runs/50206311447) passed in Chromium and WebKit on Linux. Each engine ran ten layout checks. The script checks for horizontal overflow, offscreen controls and visible buttons or summaries smaller than 44 × 44 CSS pixels. It sets the root font size to 200% on the 320-pixel results, saved-office dialog and home views.
+
+The test drops a successful save response, retries and reloads. Exactly one office should still be saved. It also checks draft recovery, focus after search, plan changes, the Escape key and repeatability of the simulation. Physical-device testing with VoiceOver and a full keyboard walkthrough remain open.
+
+To repeat, run [Review Compass](https://github.com/ec1dev/florence-compass/actions/workflows/review.yml) manually on GitHub, or use these commands from the project root after installing the development dependencies.
 
 ```sh
 python -m pip install playwright
