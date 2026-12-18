@@ -1,5 +1,11 @@
 name: Review Compass
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      screenshots:
+        description: "Save synthetic mobile previews privately for one day"
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -18,7 +24,24 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       - run: python -m pip install -r requirements-dev.txt playwright
-      - run: python checks/verify.py
+      - run: python tests/verify.py
       - run: python -m playwright install --with-deps chromium webkit
-      - run: python checks/browser.py chromium
-      - run: python checks/browser.py webkit
+      - run: python tests/browser.py chromium
+        env:
+          CAPTURE: ${{ inputs.screenshots && 'captures' || '' }}
+      - run: python tests/browser.py webkit
+      - name: Keep selected screenshots for design review
+        if: inputs.screenshots
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mobile-previews
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            captures/chromium-start.png
+            captures/chromium-plan.png
+            captures/chromium-result.png
+            captures/chromium-specialties.png
+            captures/chromium-unsupported.png
+            captures/chromium-desktop.png
+            captures/chromium-eval.png
