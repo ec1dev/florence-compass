@@ -2,12 +2,9 @@
 
 **Find the first pediatric office to call.** Describe what your child needs. Compass compares insurance reports, drive times and estimated waits, then gives you an office to check and questions to ask.
 
-[30-second demo](preview/compass.mp4?raw=true) · [Screens and transcript](preview/README.md) · [Run locally](#run-locally) · [Design and architecture](BUILD.md) · [Research paper](lab/Compass-research.pdf)
+[30-second demo (MP4)](preview/compass.mp4?raw=true) · [Screens and transcript](preview/README.md) · [Run locally](#run-locally) · [Design and architecture](BUILD.md) · [Research paper](lab/Compass-research.pdf)
 
-<a href="preview/compass.mp4?raw=true"><picture>
-  <source media="(prefers-reduced-motion: no-preference)" srcset="preview/first-call.webp">
-  <img src="preview/first-call.png" width="100%" alt="Play the 30-second demo. Dana asks for a heart doctor for Sam. Willow Falls comes first on either plan, with a 23-minute drive and an estimated 11-day wait.">
-</picture></a>
+<a href="preview/compass.mp4?raw=true"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="preview/first-call.webp"/><img src="preview/first-call.png" width="100%" alt="Play the 30-second demo. Dana asks for a heart doctor for Sam. Willow Falls comes first on either plan, with a 23-minute drive and an estimated 11-day wait."/></picture></a>
 
 ## Why wait to ask about insurance?
 
