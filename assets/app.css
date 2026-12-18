@@ -51,7 +51,6 @@ header>*,.row>*,.between>*,.drawerTitle>*,.options>*,.stack>*,.examples>*,.home>
   min-width:0; max-width:100%;
 }
 footer {text-align:center; margin:1.3rem 0 .4rem; font-size:.82rem}
-footer a {display:inline-block; min-height:44px; padding:.7rem .25rem; font-weight:600}
 button,input,select,textarea,summary {
   font:inherit; color:inherit; max-width:100%; min-width:0; overflow-wrap:anywhere; letter-spacing:inherit;
 }
