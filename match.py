@@ -49,7 +49,7 @@ def decision(q):
            and (q['minutes'] is None or s['minutes']<=q['minutes'])
            and (q['days'] is None or s['days']<=q['days'])]
     if not sites:
-        return [],False,0,[]
+        return [],False,0,[],None
     r=records(sites)
     posterior=joint(estimate(r))
     v=benefit(np.array([[s['minutes'] for s in sites]]),np.array([[s['days'] for s in sites]]))
@@ -69,10 +69,23 @@ def decision(q):
     if plan>=0:
         eligible=options[plan]
     elif options[0][:count]!=options[1][:count] and not q['skipped']:
-        return [],True,len(sites),[]
+        # Explain exactly which slot changes, including a missing backup.
+        # Use the same eligible lists as the decision, never an unfiltered site.
+        pos = next(i for i in range(count)
+                   if options[0][i:i+1] != options[1][i:i+1])
+        names = {key: SITES[ids[pos]]["name"] if pos < len(ids) else None
+                 for key, ids in zip(PLANS, options, strict=True)}
+        first = SITES[options[0][0]]["name"] if pos else None
+        reason = ("Your plan changes which office I’d try first." if pos == 0 else
+                  f"{first} comes first either way. Your plan changes "
+                  f"the {'first' if pos == 1 else 'second'} backup.")
+        return [], True, len(sites), [], {
+            "reason": reason,
+            "plan_preview": {"position": pos + 1, **names},
+        }
     else:
         eligible=order(marginal(conditional,b[:,0])[0],allowed.all(0))
-    return eligible[:count],False,len(sites),eligible
+    return eligible[:count],False,len(sites),eligible,None
 
 def rank(q):
     return decision(q)[:3]
@@ -81,7 +94,7 @@ def comparison(k,eligible,plan):
     """Explain a lead relative to its closest competitor in the ordering."""
     site=SITES[k]
     if len(eligible)==1:
-        return 'This is the only office that cleared the evidence and travel checks.'
+        return 'This was the only office I could recommend within your limits.'
     first=k==eligible[0]
     other=SITES[eligible[1] if first else eligible[0]]
     parts=[]
@@ -100,9 +113,9 @@ def comparison(k,eligible,plan):
         prior=belief(np.array([[index,-1]]))[0,0]
         likelihood=p[:,0]*(1-prior)+p[:,1]*prior
         if likelihood[0]>likelihood[1]:
-            insight='The dated plan and intake reports give this office stronger support overall. '
+            insight='The reports here give me more confidence about insurance and openings. '
     return (insight+f"Compared with {other['name']}, the drive is {parts[0]} "
-            f"and the estimated visit is {parts[1]}.")
+            f"and the estimated appointment is {parts[1]}.")
 
 def supported(site_id,plan):
     """Use the exact ranking evidence rule even after a bookmark changes context."""
@@ -145,12 +158,10 @@ def view(state):
     if not q['specialty']:
         return {**v,'stage':'specialty','options':q['choices'],
                 'message':'Which type of care should I look for first?'}
-    ordered,ask,n,eligible=decision(q)
+    ordered,ask,n,eligible,preview=decision(q)
     if ask:
-        return {**v,'stage':'plan','options':['ppo','hmo','unsure','other'],
-                'message':'Which Juniper plan does Sam have?',
-                'reason':'The order of the backup options changes by plan.' if q['expanded']
-                         else 'The first office I’d check depends on the exact plan.'}
+        return {**v, **preview, "stage": "plan", "options": ["ppo", "hmo", "unsure", "other"],
+                "message": "Which Juniper plan does Sam have?"}
     if not ordered:
         msg=('No offices fit those limits. Try a wider travel or wait time.' if not n else
              'I couldn’t find an office with enough support for both plans and new patients. You can add your plan or revise the search.' if not q['plan'] else

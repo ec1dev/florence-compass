@@ -52,7 +52,14 @@ class Card(Office):
     trace:list[Fact]
     caution:bool
 
+class PlanPreview(Output):
+    position: Literal[1, 2, 3]
+    ppo: str | None
+    hmo: str | None
+
+
 class View(Output):
+    plan_preview: PlanPreview | None = None
     plan_paused:bool
     stage:Literal["home","specialty","plan","revise","results","empty"]
     revision:int
