@@ -50,7 +50,7 @@ async function request(path,body) {
   } finally { clearTimeout(timer); }
 }
 function alertUser(message,actions) {
-  notice.innerHTML=message+'<div class="row">'+actions.map(([a,t])=>screens.button(a,t)).join("")+"</div>";
+  notice.innerHTML=message+'<div class="row">'+actions.map(([a,t,v])=>screens.button(a,t,v)).join("")+"</div>";
   notice.querySelector("button")?.focus();
 }
 function pendingNotice(){
@@ -179,7 +179,18 @@ document.addEventListener("click",e=>{
   }
   if(action==="cancel"){local(draftKey(),null);updates.textContent="";render();return;}
   if(action==="home" && !state.search){render();return;}
-  if(action==="example")return send({text:value});
+  if(action==="example"){
+    const draft=local(draftKey());
+    if(draft && draft.trim() && draft.trim()!==value){
+      // Opening an example should never replace an unsent request.
+      alertUser("You have a draft. Keep it, or replace it with this example.",
+        [["keep","Keep draft"],["replace","Use example",value]]);
+      return;
+    }
+    return send({text:value});
+  }
+  if(action==="keep"){notice.textContent="";$("words")?.focus();return;}
+  if(action==="replace")return send({text:value});
   if(action!=="retry")return send({action,value});
 });
 try {

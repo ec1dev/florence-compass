@@ -13,10 +13,11 @@ function contrast(v){
 function render({rank,ask,paired}){
   const first=paired.filter_vs_fresh;
   return `<section class="card"><p class="eyebrow">01 · Ranking</p><h2>Eligible first leads</h2>
-    <p>Every method must pick an office. All methods know the family’s plan and priority.</p>
+    <p>Each method knows the plan and priority and must pick one office. A hit means it accepts the plan and new patients.</p>
     ${bar("Newest single report",rank.fresh.hit)}${bar("Age-weighted log odds",rank.discount.hit)}
     ${bar("Time-aware filter",rank.filter.hit)}${bar("Counting copies",rank.all_copies.hit)}
     <div class="note"><h3>Filter versus newest report</h3>
+      <p class="metric">${first.delta>0?"+":""}${rate(first.delta)} pp</p>
       <p>The filter gained an eligible first choice in ${first.better} searches and lost one in ${first.worse}. ${contrast(first)}</p></div>
     <p>The filter predicted ${pct(rank.filter.pred)} success. Actual simulated eligibility was ${pct(rank.filter.hit)}. The Brier score across all offices was ${rank.filter.brier.toFixed(3)}. Lower means smaller squared errors.</p></section>
     <section class="card"><p class="eyebrow">02 · Clarification</p><h2>What did another question buy?</h2>
@@ -28,7 +29,8 @@ function render({rank,ask,paired}){
         <p class="small">${v.net.toFixed(2)} net points per search</p></div>`;
     }).join("")}
     <div class="note"><h3>Ask only when the first choice changes</h3>
-    <p>Compared with asking for every missing plan, this saved ${rate(paired.questions_saved.delta)} prompts per 100 searches.</p>
+    <p class="metric">${rate(paired.questions_saved.delta)} fewer</p>
+    <p>Plan questions saved per 100 searches compared with asking whenever a plan is missing.</p>
     <p>Eligible first choices · ${contrast(paired.switch_vs_plan)}</p></div>
     <p class="small">The parent app also checks whether the backup list would change when you expand it. This experiment measures the first choice only.</p></section>`;
 }
