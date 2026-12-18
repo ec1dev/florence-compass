@@ -5,7 +5,13 @@ from pydantic import BaseModel,ConfigDict
 class Output(BaseModel):
     model_config=ConfigDict(extra="forbid")
 
+class Branch(Output):
+    priority:Literal["wait","drive"]|None
+    minutes:int|None
+    days:int|None
+
 class Criteria(Output):
+    branches:dict[str,Branch]|None=None
     review_terms:list[str]|None=None
     query:str
     specialty:Literal["neuro","cardio","allergy"]|None

@@ -55,7 +55,7 @@ def negated(s, at):
         r'not looking for|skip|dont show me|avoid|exclude|disregard|no thanks to|isnt|never|no longer (?:on|need|want))'
         r'\s+(?:(?:an?|the|pediatric|peds|juniper)\s+)*$',left))
 
-def specialties(s):
+def mentions(s):
     found = set()
     for key, pattern in TERMS.items():
         for m in re.finditer(r'\b(?:'+pattern+r')\b',s):
@@ -77,10 +77,8 @@ def specialties(s):
         elif key not in names:
             names.append(key)
         prev = end
-    # Never offer an expressly declined specialty as the sole inferred choice.
-    if len(names)==1 and names[0] not in excluded:
-        return names[0], []
-    return None, names or [k for k in SPECIAL if k not in excluded]
+    return names, excluded
+
 
 def coverage(s):
     """Distinguish a search hint from reasons to stop relying on stored coverage."""
@@ -102,6 +100,41 @@ def coverage(s):
         return next(iter(plans)), False
     return None, bool(tokens or changed or (uncertain and re.search(topic,norm)))
 
+# A name, possessive or ordinal can switch the person being discussed. Keep
+# relatives' insurance stories distinct from requests to search on their behalf.
+RECIPIENT = re.compile(
+    r"\b(?:"
+    r"(?:my|our|the|a|his|her|their|sams|for) (?:first|second|third|fourth|other|another|"
+    r"younger|older|oldest|youngest|eldest|little|new|different|[0-9]+(?:st|nd|rd|th)) "
+    r"(?:child|kid|kiddo|son|daughter|boy|girl|baby|one|twin|patient)|"
+    r"(?:another|different|both|multiple|two|all the|other) (?:child(?:ren)?|kids?|twins?|sons?|daughters?)|"
+    r"(?:children|kids?|child|kiddo) (?:number )?(?:two|three|2|3)|"
+    r"(?:my|our) (?:kids|sons|daughters|children|twins)|"
+    r"(?:for|and|plus|with) (?:(?:my|our|the|another|both|a) )?(?:baby|daughter|sibling|sister|brother|twin|wife|partner|husband|cousin|niece|nephew|mom|dad)|"
+    r"(?:not|except|instead of) (?:for )?(?:(?:my|our|the) )?(?:him|kid|kiddo|child|son|sam)|"
+    r"for (?:(?:my|our|the) )?(?:second|third|fourth|youngest|oldest|other|another|younger|older)\b(?! opinion)|"
+    r"for (?:(?:my|our|a|the|his|her|their) )?(?:(?:older|younger|little|best) )?(?:friend|neighbor|brother|sister|relative)|"
+    r"(?:me (?:and|plus|&|\+) sam|(?:sam|him|child|kid|kiddo|son)\s*(?:and|plus|&|\+)\s*(?:i|me|him|someone|another|my|our|a friend|his|her))"
+    r")\b"
+)
+SPLIT_REQUEST = ("I’m not sure which limits go with each specialist. "
+                 "Please enter one type of care with its own limits.")
+PLAN_WORDS = re.compile(
+    r"\b(?:takes?|accepts?|accepting|insurance|plan|coverage|covered|insurer|network|juniper|"
+    r"ppo|hmo|policy|carrier|benefits|switched|taking|we(?:re)? on|im on|now on)\b"
+)
+
+
+# Check the object of a coverage request, even if every word is familiar.
+# "First Care" and "New Life" must not be interpreted as generic plan names.
+COVERAGE_OBJECT = re.compile(
+    r"\b(?:takes?|accepts?|accepting|taking|covered by|in[- ]network with)\s+"
+    r"(?!on\b|(?:a |any )?new patients?\b|new kids\b|(?:my |our |his |the |an? )?"
+    r"(?:juniper|insurance|coverage|plan|network|ppo|hmo)\b)"
+    r"(?!me\b|us\b|him\b|sam\b|[0-9])\w+"
+)
+
+
 def constraint_problem(s):
     if re.search(r'\b(?:emergency|911|cant breathe|not breathing|unconscious|not responding|unresponsive|'
                  r'(?:seizure|seizing|convulsing) (?:right )?now)\b',s):
@@ -110,6 +143,8 @@ def constraint_problem(s):
                  r'delete (?:everything|all)|book|schedule (?:an?|the)|send|call|text|email|fax|'
                  r'cancel|remind|phone|diagnose|diagnosis|refill|urgent|medication|dosage|prescribe)\b',s):
         return 'I can find an office. I can’t send messages, book a visit or give medical advice.'
+    if RECIPIENT.search(re.sub(r'[ #–—-]+', ' ', s)):
+        return AGE
     if re.search(r'\b(?:(?:his|her|their|sams) (?:brothers?|sisters?|siblings?|cousins?|friends?)|'
                  r'for (?:my|our|the|both) (?:kids|children|sons|daughters|twins)|for (?:two|both) kids|'
                  r'sam (?:and|with|plus) (?:me|another|my|our|a second))\b',s):
@@ -117,6 +152,8 @@ def constraint_problem(s):
     if re.search(r'\b(?:adult|for me|for myself|my (?:daughter|wife|husband|other|mom|dad|niece|'
                  r'nephew|youngest|oldest|sister|brother|cousin|partner)|for us both|not (?:for )?sam|someone else)\b',s):
         return AGE
+    if COVERAGE_OBJECT.search(PLAN.sub(lambda m: 'ppo' if m[0][0]=='p' else 'hmo', s)):
+        return PLAN_LIMIT
     if re.search(r'\b(?:in[- ]network with (?!juniper)|medicaid|medicare|aetna|blue cross|cigna|'
                  r'united healthcare|different insurance|other insurance|no insurance|self pay|'
                  r'out of network|uninsured|epo|pos plan|another insurers?|other insurers?|lost coverage|'
@@ -166,7 +203,9 @@ def limits(s, result):
         if re.search(r'(?:\b(?:at least|more than|over)|>)$',prefix) and not re.search(
                 r'\b(?:no more than|not over|cant (?:go|drive|wait) (?:more than|over))$',prefix):
             return MORE
-        if re.search(r'\b(?:not|instead of|about|around|roughly|approximately)$',prefix):
+        if re.search(r'\b(?:not(?: in| within| for)?|instead of|about|around|roughly|approximately)$',prefix):
+            return LIMIT
+        if re.search(r"(?:\b(?:cant|cannot|wont|dont|not|never|couldnt)(?: (?:drive|wait|travel|go|do|for|up to|within|under)){1,3}|>=|≥|~)$", prefix):
             return LIMIT
         strict = bool(re.search(r'(?:\b(?:under|less than|below)|<)$',prefix))
         wait = bool(re.search(r'\b(?:appointment|can see (?:us|him)|wait(?: time)?)'
@@ -187,6 +226,32 @@ def limits(s, result):
         return 'I couldn’t read a limit. Try “within 30 minutes” or “within 3 weeks”.'
     return None
 
+def preferences(s):
+    quick = bool(re.search(r'\b(?:asap|soon(?:er|est)?|earliest|quickly|fastest|cant wait|first available|first opening|shorter wait)\b',s))
+    close = bool(re.search(r'\b(?:close(?:r|st)?|near(?:er|by|est)?|by us|short(?:er|est)? drive)\b',s))
+    if quick != close:
+        return 'wait' if quick else 'drive'
+    return None
+
+
+def separate_limits(s, names):
+    """Only split two unambiguous clauses. Never propagate a limit to a sibling clause."""
+    if len(names) != 2 or PLAN_WORDS.search(s) or PLAN.search(s):
+        return None
+    parts = re.split(r'\b(?:or|and)\b|[;/&]', s)
+    if len(parts) != 2:
+        return None
+    branches = {}
+    for key, text in zip(names, parts):
+        if mentions(text) != ([key], set()):
+            return None
+        branch = dict(minutes=None, days=None, priority=preferences(text))
+        if limits(text, branch) or not (branch['minutes'] or branch['days']):
+            return None
+        branches[key] = branch
+    return branches
+
+
 def extract(text):
     s = normal(text)
     hint, uncertain = coverage(s)
@@ -194,19 +259,46 @@ def extract(text):
     result = dict(specialty=None, plan_hint=hint, minutes=None, days=None, priority=None,
                   choices=[], problem=problem, uncertain_plan=uncertain)
     if problem:
-        if problem==PLAN_LIMIT:
-            result.update(plan_hint=None,uncertain_plan=True)
+        if problem == PLAN_LIMIT:
+            result.update(plan_hint=None, uncertain_plan=True)
+        elif problem == AGE:
+            result.update(plan_hint=None, uncertain_plan=False)
         return result
-    result['specialty'],result['choices'] = specialties(s)
-    if not result['specialty'] and not result['choices']:
-        result['problem'] = 'All three specialties here were ruled out. Please edit your request.'
+
+    names, excluded = mentions(s)
+    if excluded.intersection(names):
+        result['problem'] = 'I heard conflicting choices. Which one specialty should I look for?'
         return result
-    result['problem'] = limits(s,result)
-    quick = bool(re.search(r'\b(?:asap|soon(?:er|est)?|earliest|quickly|fastest|cant wait|first available|first opening|shorter wait)\b',s))
-    close = bool(re.search(r'\b(?:close(?:r|st)?|near(?:er|by|est)?|by us|short(?:er|est)? drive)\b',s))
-    if quick!=close:
-        result['priority']='wait' if quick else 'drive'
+    if len(names) == 1:
+        result['specialty'] = names[0]
+    else:
+        result['choices'] = names or [k for k in SPECIAL if k not in excluded]
+        if not result['choices']:
+            result['problem'] = 'All three specialties here were ruled out. Please edit your request.'
+            return result
+
+    result['problem'] = limits(s, result)
+    result['priority'] = preferences(s)
+    if excluded and (result['days'] or result['minutes']):
+        # A limit on an excluded specialty cannot safely be reassigned.
+        starts = [(m.start(), m.end()) for pattern in TERMS.values()
+                  for m in re.finditer(r'\b(?:' + pattern + r')\b', s) if negated(s, m.start())]
+        if any(re.match(r'\s*(?:(?:in|within|under|over|less than|up to) )?(?:\d|'+WORDS+r'\b)', s[end:])
+               for _, end in starts):
+            result.update(problem=SPLIT_REQUEST, minutes=None, days=None)
+    if len(names) > 1 and (result['problem'] or result['minutes'] or result['days'] or
+                           result['priority'] or PLAN.search(s)):
+        # No shared restrictions may survive a choice unless the scope is clear.
+        branches = separate_limits(s, names)
+        result.update(minutes=None, days=None, priority=None, plan_hint=None)
+        if branches:
+            result.update(branches=branches, problem=None)
+        else:
+            result['problem'] = SPLIT_REQUEST
+            if PLAN.search(s):
+                result['uncertain_plan'] = True
     return result
+
 
 # A closed set of ordinary request words. New content goes to the parent.
 # Keeping these phrases explicit lets us test the extra cost of clarification.
@@ -235,6 +327,8 @@ once being want skip want would like cannot let other anyone book booked ok fine
 brain heart no longer exclude avoid disregard far down ex previously seems paperwork
 says declined already say said while wondering possible available openings there meant forget
 please appreciate sure too takes near me way extra just need want for another
+local pretty place preferably hoping visit someone please appt
+son
 """.split())
 COVERED |= set(NUMBER+TENS)
 for key,labels in [('neuro',['neurology','neuro','neurologist','neurologists']),
@@ -254,23 +348,35 @@ def unknown_terms(s):
 
 def review_unknown(text,result):
     """A last safety pass independent of the recognized constraints above."""
-    if result['problem'] or not (result['specialty'] or len(result['choices'])<3):
+    if result['problem'] is not None:
         return result
     s=normal(text)
     extra=unknown_terms(s)
     if not extra:
         return result
-    # Don't silently drop extra qualifiers or promote unknown insurer names.
-    if re.search(r'\b(?:takes?|accepts?|insurance|plan|coverage|insurer|network|ppo|hmo)\b',s):
-        result.update(plan_hint=None,uncertain_plan=True)
+    # Run this gate even without a specialty. Choosing a type of care later
+    # must never bypass a plan, family or access restriction in the first turn.
     quoted=', '.join(x[:36] for x in extra[:3])
-    result['problem']=f'I can’t check everything in “{quoted}”. Please edit the request or leave those words out if they’re optional.'
-    # The parent must explicitly opt in to using a smaller set of criteria.
-    if (result['specialty'] and not result['uncertain_plan'] and
-        not re.search(r'\b(?:must|only|without|require|needs? to|cannot|not|dont|no|never|instead)\b',s)):
-        result['review_terms']=extra[:4]
+    result['problem']=f'I can’t verify “{quoted}”. Please edit the request so I can check every requirement.'
+    # Only explicitly recognized incidental language may be set aside in one tap.
+    # Unknown people, insurers, languages or accessibility needs require an edit.
+    incidental = re.sub(r"\b(?:im |i am |so |really )*(?:exhausted|tired|wrecked|overwhelmed)\b|"
+                        r"\b(?:had a |it was a )?rough night\b", " ", s)
+    if (result['specialty'] and not result['uncertain_plan'] and not PLAN_WORDS.search(s) and
+            not unknown_terms(incidental) and
+            not re.search(r'\b(?:must|only|without|require|needs? to|cannot|not|dont|no|never|instead)\b',s)):
+        result['review_terms']=extra
+        result['problem']='I can search using the details below. Is it okay to leave the rest out?'
     return result
 
+
 def parse(text, *, review=True):
-    r=extract(text)
-    return review_unknown(text,r) if review else r
+    result = extract(text)
+    if review:
+        review_unknown(text, result)
+    # Coverage can be unsupported alongside another issue (such as a time).
+    s = normal(text)
+    if (result['problem'] and result['problem'] != AGE and
+            (PLAN_WORDS.search(s) or PLAN.search(s)) and unknown_terms(s)):
+        result.update(plan_hint=None, uncertain_plan=True)
+    return result

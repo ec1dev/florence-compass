@@ -1,10 +1,10 @@
 # Florence Compass
 
-A mobile web app to help Dana choose the first pediatric office to check for Sam. It considers dated insurance and intake reports, travel and waiting time. Dana can see why an office came first, check the sources and save it. **Everything is fictional.** Nothing is sent to an office.
+**Which pediatric office should I check first?** Compass helps Dana find care for Sam, age seven, on a phone. It compares dated reports about insurance and new patients, shows the tradeoff between travel and wait time, and remembers the offices she saves. Every person, plan, office and report is fictional. No one is contacted.
 
 ## Run locally
 
-Use Python 3.12. Run these commands in the project directory.
+Use Python 3.12. No API keys, build step or external services are needed.
 
 ```sh
 python3 -m venv .venv
@@ -13,52 +13,51 @@ python -m pip install -r requirements.txt
 python -m uvicorn server:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-On Windows activate with `.venv\Scripts\Activate.ps1`. Open [Compass](http://127.0.0.1:8000/) or the separate [simulation lab](http://127.0.0.1:8000/eval). No API key or JavaScript build is needed. Only enter made-up requests. Use a private window to start a separate session.
+Open [Compass](http://127.0.0.1:8000/) in a fresh browser session. On Windows, activate the environment with `.venv\Scripts\Activate.ps1`. Use made-up details only.
 
-Try **A heart doctor who can see Sam soon**. The first office stays the same across both plans. Ask for backups to see why the exact plan matters. Choose **I’m not sure** to keep only options with evidence under both. [Demo and break tests](docs/DEMO.md)
+1. Tap **A heart doctor who can see Sam soon**. Both Juniper plans give the same first choice. Open **Why this office?** and **Where this came from**.
+2. Tap **See backup options**. Now the order depends on the plan. Choose **I’m not sure** to keep only offices with evidence for both. Save one and reload.
+3. Try **neuro within 25 minutes or a cardiologist in 2 weeks**. Choose a specialty and check which limit carries over.
 
-## Parent flow
+## When is a question worth asking?
 
 ```mermaid
 flowchart TD
-  A[Describe care] --> B{Requirements understood?}
-  B -->|No| C[Clarify or edit]
+  A[Describe care] --> B{Clear request for Sam?}
+  B -->|No| C[Edit or choose a specialty]
   C --> B
-  B -->|Yes| D{Does the plan change the list?}
+  B -->|Yes| D{Would the plan change this list?}
   D -->|Yes| E[Choose a plan or skip]
-  D -->|No| F[Rank supported offices]
+  D -->|No| F[Check evidence]
   E --> F
-  F --> G{Enough evidence?}
-  G -->|No| H[Explain the gap]
-  G -->|Yes| I[Compare and save]
-  I -->|Backups or correction| D
+  F -->|Too little| G[Explain the gap]
+  F -->|Enough| H[Inspect and save]
+  H -->|Show backups| D
 ```
 
-## System
+In 100,000 simulated searches, asking about a missing plan only when the first choice changed saved **15.03 questions per 100 searches** with the same first-choice outcomes as always asking when missing. A separate experiment showed that this shortcut could hurt backup lists. Compass checks again when Dana expands the list.
+
+## How it works
 
 ```mermaid
 flowchart TD
   A[Mobile web] --> B[FastAPI]
   B <--> C[(SQLite state and events)]
-  B --> D[English interpreter]
-  D --> E[Evidence checks and ranking]
+  B --> D[English parser]
+  D --> E[Scope and evidence checks]
   F[108 fictional offices] --> E
-  E --> G[Time-aware probability filter]
-  H[Evaluation page] --> I[Seeded simulation]
+  E --> G[Time-aware filter and ranking]
+  H[Evaluation lab] --> I[Seeded simulator]
   I --> G
 ```
 
-## How it was built
+I started with the cost of a wasted call, modeled how listings go stale, and compared policies on identical random draws. I built the mobile flow around the result, then used AI assistance to implement it, generate adversarial cases and replay failures through the API and browser. The [evaluation lab](http://127.0.0.1:8000/eval) runs separately from family searches.
 
-I started with a simulation of changing listings and noisy reports, then compared ranking and clarification rules on the same searches. The first-choice and backup experiments shaped the interface. I used AI assistance to implement the prototype, design failure cases and replay them through HTTP and the JavaScript client. The simulator draws from code using recorded random seeds. The wording challenges are separate, authored fixtures.
+## What can go wrong
 
-## Limits and next steps
+- **Language** — The English parser sometimes asks for an unnecessary edit and can miss new wording. Test unfamiliar phrasing with independent reviewers, especially negations and access needs.
+- **Evidence** — Three specialties and two plans are modeled. Shared source errors can make a bad lead look convincing. A live version needs exact network IDs and independent confirmation.
+- **Memory** — A seven-day browser cookie points to local SQLite history. Clearing a plan stops reuse and leaves the event log intact. Real use needs family accounts, deletion controls and retention limits.
+- **Accessibility** — Narrow layouts and enlarged text have automated checks. Test VoiceOver, the on-screen keyboard and one-handed reach on a physical phone next.
 
-- **Language.** Familiar words in unexpected combinations can still hide a requirement. Extra checks can also interrupt a tired parent. Test new fictional wording with independent reviewers.
-- **Coverage.** Three specialties and two Juniper plans are modeled. A listed office can still be wrong. A live system would need exact network IDs and independent confirmation.
-- **Memory.** A seven-day browser cookie points to local state. Clearing a plan stops reuse and keeps history. Real deployment needs family authentication, retention rules, backups and recovery.
-- **Accessibility.** [Chromium and WebKit passed](https://github.com/ec1dev/florence-compass/actions/runs/50206311447) at 320 CSS pixels with 200% text. Next, test one-handed use, keyboard navigation and VoiceOver on a physical phone.
-
-## Check the build
-
-With Node 20+ available, run `python -m pip install -r requirements-dev.txt` followed by `python checks/verify.py`. [Measured results](docs/Compass-review.md) · [Reproduction guide](checks/README.md) · [API](docs/operations.md) · [Mathematics](lab/MATH.md)
+[Tests and API](tests/README.md) · [Reproduce the experiments](lab/README.md) · [Research paper](lab/Compass-research.pdf) · [Browser runs](https://github.com/ec1dev/florence-compass/actions/workflows/review.yml)

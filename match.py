@@ -2,7 +2,7 @@ from datetime import date
 from pathlib import Path
 import json
 import numpy as np
-from interpret import SPECIAL, PLANS, PRIORITY, parse
+from interpret import AGE, SPECIAL, PLANS, PRIORITY, parse
 from engine import Reports, estimate, joint, benefit, conditional_scores, marginal, belief
 
 SNAP=json.loads(Path(__file__).with_name('snapshot.json').read_text())
@@ -23,7 +23,7 @@ def start(state,query):
     # It cannot confirm a new choice. Retain prior events and pause reuse.
     if state['plan'] and (r['uncertain_plan'] or (r['plan_hint'] and r['plan_hint']!=state['plan'])):
         state['plan_paused']=True
-    plan=r['plan_hint'] or active_plan(state)
+    plan=None if r['problem'] == AGE else (r['plan_hint'] or active_plan(state))
     state['search']={**r,'query':query,'plan':plan,'skipped':False,'expanded':False,
                      'plan_source':'This request' if r['plan_hint'] else
                      (state['plan_source'] if plan else None)}
@@ -168,6 +168,9 @@ def advance(state,action,value):
     elif action=='use_known' and v['stage']=='revise' and q.get('review_terms') and not value:
         q['problem']=None
     elif action=='specialty' and v['stage']=='specialty' and value in v['options']:
+        if q.get('branches'):
+            q.update(q['branches'][value])
+            del q['branches']
         q['specialty']=value
     elif action=='plan' and q and v['stage'] in ('results','plan','empty') and value in ('ppo','hmo','unsure','other'):
         if value!='unsure': state['plan_paused']=False
