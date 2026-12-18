@@ -1,0 +1,4868 @@
+{
+  "seed": "334209437452712672522619829139037802296",
+  "as_of": "2026-12-17",
+  "sites": [
+    {
+      "id": "s000",
+      "name": "Iris Park Pediatrics",
+      "specialty": "neuro",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 19,
+      "days": 16,
+      "evidence": [
+        {
+          "root": "0-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-09-13",
+          "yes": true
+        },
+        {
+          "root": "0-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-12-07",
+          "yes": false
+        },
+        {
+          "root": "0-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-15",
+          "yes": false
+        },
+        {
+          "root": "0-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-04-14",
+          "yes": true
+        },
+        {
+          "root": "0-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-12-09",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s001",
+      "name": "Meadow Hill Pediatrics",
+      "specialty": "neuro",
+      "min_age": 4,
+      "max_age": 18,
+      "minutes": 13,
+      "days": 54,
+      "evidence": [
+        {
+          "root": "1-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-05-23",
+          "yes": true
+        },
+        {
+          "root": "1-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-12-16",
+          "yes": false
+        },
+        {
+          "root": "1-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-12-10",
+          "yes": false
+        },
+        {
+          "root": "1-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-09-23",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s002",
+      "name": "Elm Hill Pediatrics",
+      "specialty": "neuro",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 86,
+      "days": 17,
+      "evidence": [
+        {
+          "root": "2-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-09",
+          "yes": true
+        },
+        {
+          "root": "2-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-10-25",
+          "yes": true
+        },
+        {
+          "root": "2-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-25",
+          "yes": true
+        },
+        {
+          "root": "2-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-16",
+          "yes": true
+        },
+        {
+          "root": "2-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-02",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s003",
+      "name": "Laurel Vale Pediatrics",
+      "specialty": "neuro",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 52,
+      "days": 27,
+      "evidence": [
+        {
+          "root": "3-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-12",
+          "yes": false
+        },
+        {
+          "root": "3-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-06",
+          "yes": true
+        },
+        {
+          "root": "3-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-06",
+          "yes": false
+        },
+        {
+          "root": "3-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-08-24",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s004",
+      "name": "Maple Ridge Pediatrics",
+      "specialty": "neuro",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 9,
+      "days": 45,
+      "evidence": [
+        {
+          "root": "4-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-11-23",
+          "yes": true
+        },
+        {
+          "root": "4-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-03",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s005",
+      "name": "Meadow Orchard Pediatrics",
+      "specialty": "neuro",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 24,
+      "days": 42,
+      "evidence": [
+        {
+          "root": "5-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-07-31",
+          "yes": false
+        },
+        {
+          "root": "5-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-11-10",
+          "yes": true
+        },
+        {
+          "root": "5-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-09-01",
+          "yes": true
+        },
+        {
+          "root": "5-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-10-11",
+          "yes": true
+        },
+        {
+          "root": "5-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-08-09",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s006",
+      "name": "Poppy Park Pediatrics",
+      "specialty": "neuro",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 23,
+      "days": 47,
+      "evidence": [
+        {
+          "root": "6-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-09",
+          "yes": true
+        },
+        {
+          "root": "6-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-09-27",
+          "yes": true
+        },
+        {
+          "root": "6-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-19",
+          "yes": true
+        },
+        {
+          "root": "6-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-10",
+          "yes": true
+        },
+        {
+          "root": "6-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-04",
+          "yes": true
+        },
+        {
+          "root": "6-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-02",
+          "yes": true
+        },
+        {
+          "root": "6-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-03",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s007",
+      "name": "Iris Orchard Pediatrics",
+      "specialty": "neuro",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 32,
+      "days": 30,
+      "evidence": [
+        {
+          "root": "7-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-09-12",
+          "yes": true
+        },
+        {
+          "root": "7-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-08-06",
+          "yes": true
+        },
+        {
+          "root": "7-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-09",
+          "yes": true
+        },
+        {
+          "root": "7-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-12-17",
+          "yes": false
+        },
+        {
+          "root": "7-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-09-25",
+          "yes": true
+        },
+        {
+          "root": "7-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-13",
+          "yes": true
+        },
+        {
+          "root": "7-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-05",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s008",
+      "name": "Moss Field Pediatrics",
+      "specialty": "neuro",
+      "min_age": 4,
+      "max_age": 18,
+      "minutes": 19,
+      "days": 61,
+      "evidence": [
+        {
+          "root": "8-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-11-26",
+          "yes": true
+        },
+        {
+          "root": "8-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-09-23",
+          "yes": true
+        },
+        {
+          "root": "8-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-12-14",
+          "yes": false
+        },
+        {
+          "root": "8-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-09-26",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s009",
+      "name": "Cedar Bay Pediatrics",
+      "specialty": "neuro",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 18,
+      "days": 13,
+      "evidence": [
+        {
+          "root": "9-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-10-15",
+          "yes": true
+        },
+        {
+          "root": "9-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-05-22",
+          "yes": false
+        },
+        {
+          "root": "9-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-16",
+          "yes": false
+        },
+        {
+          "root": "9-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-11-15",
+          "yes": false
+        },
+        {
+          "root": "9-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-03-18",
+          "yes": true
+        },
+        {
+          "root": "9-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-07-03",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s010",
+      "name": "Willow Ridge Pediatrics",
+      "specialty": "neuro",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 39,
+      "days": 19,
+      "evidence": [
+        {
+          "root": "10-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-14",
+          "yes": true
+        },
+        {
+          "root": "10-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-05-14",
+          "yes": false
+        },
+        {
+          "root": "10-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-11-15",
+          "yes": true
+        },
+        {
+          "root": "10-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-10-12",
+          "yes": true
+        },
+        {
+          "root": "10-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-09-12",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s011",
+      "name": "Sage Glen Pediatrics",
+      "specialty": "neuro",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 7,
+      "days": 54,
+      "evidence": [
+        {
+          "root": "11-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-07-21",
+          "yes": false
+        },
+        {
+          "root": "11-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-11-17",
+          "yes": true
+        },
+        {
+          "root": "11-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-07-19",
+          "yes": false
+        },
+        {
+          "root": "11-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-13",
+          "yes": true
+        },
+        {
+          "root": "11-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-10-18",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s012",
+      "name": "River Falls Pediatrics",
+      "specialty": "neuro",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 50,
+      "days": 40,
+      "evidence": [
+        {
+          "root": "12-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-03",
+          "yes": true
+        },
+        {
+          "root": "12-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-12-06",
+          "yes": false
+        },
+        {
+          "root": "12-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-12-03",
+          "yes": true
+        },
+        {
+          "root": "12-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-13",
+          "yes": true
+        },
+        {
+          "root": "12-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-03",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s013",
+      "name": "Cloud Falls Pediatrics",
+      "specialty": "neuro",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 30,
+      "days": 26,
+      "evidence": [
+        {
+          "root": "13-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-12-08",
+          "yes": true
+        },
+        {
+          "root": "13-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-06-15",
+          "yes": true
+        },
+        {
+          "root": "13-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-17",
+          "yes": false
+        },
+        {
+          "root": "13-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-26",
+          "yes": true
+        },
+        {
+          "root": "13-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-01-02",
+          "yes": true
+        },
+        {
+          "root": "13-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-12-03",
+          "yes": false
+        },
+        {
+          "root": "13-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-07-29",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s014",
+      "name": "Willow Harbor Pediatrics",
+      "specialty": "neuro",
+      "min_age": 0,
+      "max_age": 18,
+      "minutes": 98,
+      "days": 23,
+      "evidence": [
+        {
+          "root": "14-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-24",
+          "yes": false
+        },
+        {
+          "root": "14-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-10-26",
+          "yes": false
+        },
+        {
+          "root": "14-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-08",
+          "yes": true
+        },
+        {
+          "root": "14-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-08-21",
+          "yes": true
+        },
+        {
+          "root": "14-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-07-10",
+          "yes": false
+        },
+        {
+          "root": "14-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-05-03",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s015",
+      "name": "Laurel Glen Pediatrics",
+      "specialty": "neuro",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 24,
+      "days": 36,
+      "evidence": [
+        {
+          "root": "15-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-10-29",
+          "yes": true
+        },
+        {
+          "root": "15-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-26",
+          "yes": false
+        },
+        {
+          "root": "15-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-11",
+          "yes": true
+        },
+        {
+          "root": "15-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-19",
+          "yes": true
+        },
+        {
+          "root": "15-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-09-05",
+          "yes": true
+        },
+        {
+          "root": "15-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-30",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s016",
+      "name": "Willow Landing Pediatrics",
+      "specialty": "neuro",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 28,
+      "days": 57,
+      "evidence": [
+        {
+          "root": "16-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-09-17",
+          "yes": false
+        },
+        {
+          "root": "16-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-09-11",
+          "yes": true
+        },
+        {
+          "root": "16-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-02",
+          "yes": true
+        },
+        {
+          "root": "16-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-12-10",
+          "yes": true
+        },
+        {
+          "root": "16-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-10-16",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s017",
+      "name": "Pine Vale Pediatrics",
+      "specialty": "neuro",
+      "min_age": 0,
+      "max_age": 18,
+      "minutes": 19,
+      "days": 41,
+      "evidence": [
+        {
+          "root": "17-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-12-07",
+          "yes": true
+        },
+        {
+          "root": "17-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-12-07",
+          "yes": false
+        },
+        {
+          "root": "17-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-28",
+          "yes": false
+        },
+        {
+          "root": "17-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-09",
+          "yes": true
+        },
+        {
+          "root": "17-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-11",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s018",
+      "name": "Brook Falls Pediatrics",
+      "specialty": "neuro",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 9,
+      "days": 39,
+      "evidence": [
+        {
+          "root": "18-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-08",
+          "yes": false
+        },
+        {
+          "root": "18-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-14",
+          "yes": true
+        },
+        {
+          "root": "18-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-12-01",
+          "yes": false
+        },
+        {
+          "root": "18-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-10-22",
+          "yes": false
+        },
+        {
+          "root": "18-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-11-12",
+          "yes": false
+        },
+        {
+          "root": "18-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-05-24",
+          "yes": true
+        },
+        {
+          "root": "18-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-17",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s019",
+      "name": "Sage Bend Pediatrics",
+      "specialty": "neuro",
+      "min_age": 0,
+      "max_age": 18,
+      "minutes": 68,
+      "days": 73,
+      "evidence": [
+        {
+          "root": "19-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-18",
+          "yes": true
+        },
+        {
+          "root": "19-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-09-14",
+          "yes": true
+        },
+        {
+          "root": "19-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-30",
+          "yes": false
+        },
+        {
+          "root": "19-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-10-10",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s020",
+      "name": "Poppy Falls Pediatrics",
+      "specialty": "neuro",
+      "min_age": 0,
+      "max_age": 18,
+      "minutes": 17,
+      "days": 71,
+      "evidence": [
+        {
+          "root": "20-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-07",
+          "yes": true
+        },
+        {
+          "root": "20-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-12-07",
+          "yes": true
+        },
+        {
+          "root": "20-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-09-07",
+          "yes": false
+        },
+        {
+          "root": "20-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-09-13",
+          "yes": false
+        },
+        {
+          "root": "20-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-29",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s021",
+      "name": "Amber Falls Pediatrics",
+      "specialty": "neuro",
+      "min_age": 4,
+      "max_age": 18,
+      "minutes": 20,
+      "days": 16,
+      "evidence": [
+        {
+          "root": "21-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-09-15",
+          "yes": true
+        },
+        {
+          "root": "21-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-09-30",
+          "yes": true
+        },
+        {
+          "root": "21-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-18",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s022",
+      "name": "Spruce Park Pediatrics",
+      "specialty": "neuro",
+      "min_age": 4,
+      "max_age": 18,
+      "minutes": 41,
+      "days": 8,
+      "evidence": [
+        {
+          "root": "22-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-07-04",
+          "yes": false
+        },
+        {
+          "root": "22-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-29",
+          "yes": true
+        },
+        {
+          "root": "22-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-11-22",
+          "yes": false
+        },
+        {
+          "root": "22-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-22",
+          "yes": true
+        },
+        {
+          "root": "22-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-03-19",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s023",
+      "name": "Cedar Ridge Pediatrics",
+      "specialty": "neuro",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 25,
+      "days": 61,
+      "evidence": [
+        {
+          "root": "23-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-07",
+          "yes": false
+        },
+        {
+          "root": "23-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-08-20",
+          "yes": false
+        },
+        {
+          "root": "23-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-09-01",
+          "yes": false
+        },
+        {
+          "root": "23-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-04-21",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s024",
+      "name": "Clover Ridge Pediatrics",
+      "specialty": "neuro",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 35,
+      "days": 40,
+      "evidence": [
+        {
+          "root": "24-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-12-15",
+          "yes": false
+        },
+        {
+          "root": "24-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-10-03",
+          "yes": true
+        },
+        {
+          "root": "24-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-09",
+          "yes": false
+        },
+        {
+          "root": "24-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-12-13",
+          "yes": false
+        },
+        {
+          "root": "24-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-07-18",
+          "yes": true
+        },
+        {
+          "root": "24-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-05",
+          "yes": true
+        },
+        {
+          "root": "24-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-18",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s025",
+      "name": "Grove Glen Pediatrics",
+      "specialty": "neuro",
+      "min_age": 0,
+      "max_age": 18,
+      "minutes": 15,
+      "days": 14,
+      "evidence": [
+        {
+          "root": "25-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-10-12",
+          "yes": false
+        },
+        {
+          "root": "25-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-05-23",
+          "yes": true
+        },
+        {
+          "root": "25-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-12-08",
+          "yes": true
+        },
+        {
+          "root": "25-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-09-11",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s026",
+      "name": "Pine Glen Pediatrics",
+      "specialty": "neuro",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 17,
+      "days": 29,
+      "evidence": [
+        {
+          "root": "26-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-11-27",
+          "yes": true
+        },
+        {
+          "root": "26-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-08",
+          "yes": true
+        },
+        {
+          "root": "26-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-06-13",
+          "yes": true
+        },
+        {
+          "root": "26-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-12-06",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s027",
+      "name": "Elm Park Pediatrics",
+      "specialty": "neuro",
+      "min_age": 4,
+      "max_age": 18,
+      "minutes": 20,
+      "days": 10,
+      "evidence": [
+        {
+          "root": "27-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-19",
+          "yes": true
+        },
+        {
+          "root": "27-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-10-15",
+          "yes": true
+        },
+        {
+          "root": "27-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-12-11",
+          "yes": false
+        },
+        {
+          "root": "27-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-09-24",
+          "yes": false
+        },
+        {
+          "root": "27-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-08-21",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s028",
+      "name": "Coral Point Pediatrics",
+      "specialty": "neuro",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 17,
+      "days": 52,
+      "evidence": [
+        {
+          "root": "28-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-10-22",
+          "yes": true
+        },
+        {
+          "root": "28-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-10-15",
+          "yes": true
+        },
+        {
+          "root": "28-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-08",
+          "yes": true
+        },
+        {
+          "root": "28-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-09-14",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s029",
+      "name": "Iris Landing Pediatrics",
+      "specialty": "neuro",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 18,
+      "days": 5,
+      "evidence": [
+        {
+          "root": "29-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-04-04",
+          "yes": true
+        },
+        {
+          "root": "29-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-12-12",
+          "yes": true
+        },
+        {
+          "root": "29-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-12-07",
+          "yes": false
+        },
+        {
+          "root": "29-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-05",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s030",
+      "name": "Birch Harbor Pediatrics",
+      "specialty": "neuro",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 20,
+      "days": 39,
+      "evidence": [
+        {
+          "root": "30-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-12-06",
+          "yes": false
+        },
+        {
+          "root": "30-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-12-08",
+          "yes": true
+        },
+        {
+          "root": "30-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-05-04",
+          "yes": false
+        },
+        {
+          "root": "30-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-10-17",
+          "yes": true
+        },
+        {
+          "root": "30-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-01-13",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s031",
+      "name": "Cedar Field Pediatrics",
+      "specialty": "neuro",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 20,
+      "days": 42,
+      "evidence": [
+        {
+          "root": "31-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-16",
+          "yes": false
+        },
+        {
+          "root": "31-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-06",
+          "yes": false
+        },
+        {
+          "root": "31-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-11-20",
+          "yes": false
+        },
+        {
+          "root": "31-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-26",
+          "yes": true
+        },
+        {
+          "root": "31-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-03",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s032",
+      "name": "Poppy Landing Pediatrics",
+      "specialty": "neuro",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 24,
+      "days": 46,
+      "evidence": [
+        {
+          "root": "32-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-04-12",
+          "yes": false
+        },
+        {
+          "root": "32-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-09-24",
+          "yes": true
+        },
+        {
+          "root": "32-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-04",
+          "yes": true
+        },
+        {
+          "root": "32-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-10-09",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s033",
+      "name": "River Hollow Pediatrics",
+      "specialty": "neuro",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 9,
+      "days": 18,
+      "evidence": [
+        {
+          "root": "33-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-17",
+          "yes": false
+        },
+        {
+          "root": "33-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-12-06",
+          "yes": false
+        },
+        {
+          "root": "33-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-05-29",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s034",
+      "name": "Spruce Hollow Pediatrics",
+      "specialty": "neuro",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 6,
+      "days": 14,
+      "evidence": [
+        {
+          "root": "34-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-10-31",
+          "yes": false
+        },
+        {
+          "root": "34-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-27",
+          "yes": true
+        },
+        {
+          "root": "34-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-06",
+          "yes": true
+        },
+        {
+          "root": "34-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-01-20",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s035",
+      "name": "Brook Hollow Pediatrics",
+      "specialty": "neuro",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 13,
+      "days": 53,
+      "evidence": [
+        {
+          "root": "35-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-05",
+          "yes": true
+        },
+        {
+          "root": "35-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-13",
+          "yes": true
+        },
+        {
+          "root": "35-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-12-14",
+          "yes": false
+        },
+        {
+          "root": "35-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-09-21",
+          "yes": false
+        },
+        {
+          "root": "35-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-08-22",
+          "yes": true
+        },
+        {
+          "root": "35-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-07-02",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s036",
+      "name": "Sage Field Pediatrics",
+      "specialty": "allergy",
+      "min_age": 4,
+      "max_age": 18,
+      "minutes": 14,
+      "days": 64,
+      "evidence": [
+        {
+          "root": "36-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-26",
+          "yes": true
+        },
+        {
+          "root": "36-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-23",
+          "yes": true
+        },
+        {
+          "root": "36-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-11",
+          "yes": true
+        },
+        {
+          "root": "36-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-12-10",
+          "yes": true
+        },
+        {
+          "root": "36-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-04",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s037",
+      "name": "Brook Glen Pediatrics",
+      "specialty": "allergy",
+      "min_age": 4,
+      "max_age": 18,
+      "minutes": 16,
+      "days": 33,
+      "evidence": [
+        {
+          "root": "37-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-18",
+          "yes": true
+        },
+        {
+          "root": "37-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-06",
+          "yes": true
+        },
+        {
+          "root": "37-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-06",
+          "yes": true
+        },
+        {
+          "root": "37-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-18",
+          "yes": true
+        },
+        {
+          "root": "37-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-05-16",
+          "yes": true
+        },
+        {
+          "root": "37-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-12",
+          "yes": true
+        },
+        {
+          "root": "37-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-22",
+          "yes": true
+        },
+        {
+          "root": "37-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-24",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s038",
+      "name": "Elm Ridge Pediatrics",
+      "specialty": "allergy",
+      "min_age": 4,
+      "max_age": 18,
+      "minutes": 52,
+      "days": 37,
+      "evidence": [
+        {
+          "root": "38-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-13",
+          "yes": true
+        },
+        {
+          "root": "38-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-27",
+          "yes": true
+        },
+        {
+          "root": "38-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-05",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s039",
+      "name": "Willow Bend Pediatrics",
+      "specialty": "allergy",
+      "min_age": 4,
+      "max_age": 18,
+      "minutes": 31,
+      "days": 9,
+      "evidence": [
+        {
+          "root": "39-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-08",
+          "yes": true
+        },
+        {
+          "root": "39-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-10-13",
+          "yes": true
+        },
+        {
+          "root": "39-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-12-17",
+          "yes": true
+        },
+        {
+          "root": "39-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-12-05",
+          "yes": false
+        },
+        {
+          "root": "39-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-10-31",
+          "yes": false
+        },
+        {
+          "root": "39-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-08-26",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s040",
+      "name": "Sage Point Pediatrics",
+      "specialty": "allergy",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 14,
+      "days": 15,
+      "evidence": [
+        {
+          "root": "40-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-11-04",
+          "yes": true
+        },
+        {
+          "root": "40-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-12-16",
+          "yes": true
+        },
+        {
+          "root": "40-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-12",
+          "yes": true
+        },
+        {
+          "root": "40-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-19",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s041",
+      "name": "Willow Orchard Pediatrics",
+      "specialty": "allergy",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 27,
+      "days": 21,
+      "evidence": [
+        {
+          "root": "41-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-10",
+          "yes": true
+        },
+        {
+          "root": "41-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-17",
+          "yes": false
+        },
+        {
+          "root": "41-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-08-05",
+          "yes": true
+        },
+        {
+          "root": "41-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-02-12",
+          "yes": false
+        },
+        {
+          "root": "41-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-06-05",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s042",
+      "name": "Brook Orchard Pediatrics",
+      "specialty": "allergy",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 7,
+      "days": 24,
+      "evidence": []
+    },
+    {
+      "id": "s043",
+      "name": "Wren Bend Pediatrics",
+      "specialty": "allergy",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 29,
+      "days": 15,
+      "evidence": [
+        {
+          "root": "43-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-10",
+          "yes": true
+        },
+        {
+          "root": "43-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-24",
+          "yes": true
+        },
+        {
+          "root": "43-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-09-26",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s044",
+      "name": "Cloud Park Pediatrics",
+      "specialty": "allergy",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 60,
+      "days": 14,
+      "evidence": [
+        {
+          "root": "44-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2025-11-08",
+          "yes": true
+        },
+        {
+          "root": "44-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-14",
+          "yes": false
+        },
+        {
+          "root": "44-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-07-24",
+          "yes": true
+        },
+        {
+          "root": "44-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-15",
+          "yes": false
+        },
+        {
+          "root": "44-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-03-07",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s045",
+      "name": "Spruce Landing Pediatrics",
+      "specialty": "allergy",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 20,
+      "days": 18,
+      "evidence": [
+        {
+          "root": "45-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-12",
+          "yes": true
+        },
+        {
+          "root": "45-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-09-25",
+          "yes": true
+        },
+        {
+          "root": "45-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-06",
+          "yes": false
+        },
+        {
+          "root": "45-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-10-17",
+          "yes": true
+        },
+        {
+          "root": "45-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-07-22",
+          "yes": false
+        },
+        {
+          "root": "45-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-08-19",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s046",
+      "name": "Poppy Orchard Pediatrics",
+      "specialty": "allergy",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 10,
+      "days": 47,
+      "evidence": [
+        {
+          "root": "46-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-10-25",
+          "yes": true
+        },
+        {
+          "root": "46-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-12-03",
+          "yes": true
+        },
+        {
+          "root": "46-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-10",
+          "yes": false
+        },
+        {
+          "root": "46-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-10-29",
+          "yes": false
+        },
+        {
+          "root": "46-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-08",
+          "yes": true
+        },
+        {
+          "root": "46-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-13",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s047",
+      "name": "River Point Pediatrics",
+      "specialty": "allergy",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 29,
+      "days": 10,
+      "evidence": [
+        {
+          "root": "47-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-13",
+          "yes": true
+        },
+        {
+          "root": "47-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-10",
+          "yes": false
+        },
+        {
+          "root": "47-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-11-26",
+          "yes": false
+        },
+        {
+          "root": "47-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-17",
+          "yes": false
+        },
+        {
+          "root": "47-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-09",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s048",
+      "name": "Briar Ridge Pediatrics",
+      "specialty": "allergy",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 9,
+      "days": 29,
+      "evidence": [
+        {
+          "root": "48-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-10-28",
+          "yes": true
+        },
+        {
+          "root": "48-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-11-16",
+          "yes": false
+        },
+        {
+          "root": "48-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-05-13",
+          "yes": false
+        },
+        {
+          "root": "48-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-03",
+          "yes": true
+        },
+        {
+          "root": "48-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-06-15",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s049",
+      "name": "Pine Orchard Pediatrics",
+      "specialty": "allergy",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 31,
+      "days": 31,
+      "evidence": [
+        {
+          "root": "49-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-10-11",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s050",
+      "name": "Amber Orchard Pediatrics",
+      "specialty": "allergy",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 27,
+      "days": 16,
+      "evidence": [
+        {
+          "root": "50-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-12-05",
+          "yes": true
+        },
+        {
+          "root": "50-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-07-17",
+          "yes": true
+        },
+        {
+          "root": "50-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-12-02",
+          "yes": true
+        },
+        {
+          "root": "50-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-11",
+          "yes": false
+        },
+        {
+          "root": "50-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-10-22",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s051",
+      "name": "Moss Bend Pediatrics",
+      "specialty": "allergy",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 17,
+      "days": 31,
+      "evidence": [
+        {
+          "root": "51-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-10",
+          "yes": true
+        },
+        {
+          "root": "51-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-16",
+          "yes": true
+        },
+        {
+          "root": "51-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-14",
+          "yes": false
+        },
+        {
+          "root": "51-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-08-10",
+          "yes": true
+        },
+        {
+          "root": "51-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-14",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s052",
+      "name": "River Harbor Pediatrics",
+      "specialty": "allergy",
+      "min_age": 0,
+      "max_age": 18,
+      "minutes": 22,
+      "days": 28,
+      "evidence": [
+        {
+          "root": "52-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-19",
+          "yes": true
+        },
+        {
+          "root": "52-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-10-12",
+          "yes": true
+        },
+        {
+          "root": "52-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-02-27",
+          "yes": true
+        },
+        {
+          "root": "52-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-12-17",
+          "yes": true
+        },
+        {
+          "root": "52-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-14",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s053",
+      "name": "Amber Hill Pediatrics",
+      "specialty": "allergy",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 2,
+      "days": 14,
+      "evidence": [
+        {
+          "root": "53-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-08",
+          "yes": false
+        },
+        {
+          "root": "53-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-12-03",
+          "yes": false
+        },
+        {
+          "root": "53-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-09-23",
+          "yes": true
+        },
+        {
+          "root": "53-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-21",
+          "yes": true
+        },
+        {
+          "root": "53-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-20",
+          "yes": false
+        },
+        {
+          "root": "53-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-05-15",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s054",
+      "name": "Sage Park Pediatrics",
+      "specialty": "allergy",
+      "min_age": 0,
+      "max_age": 18,
+      "minutes": 12,
+      "days": 9,
+      "evidence": [
+        {
+          "root": "54-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-05",
+          "yes": false
+        },
+        {
+          "root": "54-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2025-12-18",
+          "yes": false
+        },
+        {
+          "root": "54-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-12-15",
+          "yes": true
+        },
+        {
+          "root": "54-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-04",
+          "yes": false
+        },
+        {
+          "root": "54-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-10-07",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s055",
+      "name": "Clover Park Pediatrics",
+      "specialty": "allergy",
+      "min_age": 0,
+      "max_age": 18,
+      "minutes": 11,
+      "days": 76,
+      "evidence": [
+        {
+          "root": "55-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-11-27",
+          "yes": true
+        },
+        {
+          "root": "55-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-10-30",
+          "yes": false
+        },
+        {
+          "root": "55-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-16",
+          "yes": true
+        },
+        {
+          "root": "55-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-11-11",
+          "yes": true
+        },
+        {
+          "root": "55-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-09-20",
+          "yes": true
+        },
+        {
+          "root": "55-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-10-31",
+          "yes": true
+        },
+        {
+          "root": "55-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-10-15",
+          "yes": true
+        },
+        {
+          "root": "55-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-07-27",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s056",
+      "name": "Grove Falls Pediatrics",
+      "specialty": "allergy",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 30,
+      "days": 20,
+      "evidence": [
+        {
+          "root": "56-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-14",
+          "yes": true
+        },
+        {
+          "root": "56-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-10-25",
+          "yes": true
+        },
+        {
+          "root": "56-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-08-08",
+          "yes": true
+        },
+        {
+          "root": "56-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-23",
+          "yes": false
+        },
+        {
+          "root": "56-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-08",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s057",
+      "name": "Brook Bend Pediatrics",
+      "specialty": "allergy",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 26,
+      "days": 150,
+      "evidence": [
+        {
+          "root": "57-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-12-06",
+          "yes": true
+        },
+        {
+          "root": "57-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-30",
+          "yes": true
+        },
+        {
+          "root": "57-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-08-09",
+          "yes": false
+        },
+        {
+          "root": "57-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-06-23",
+          "yes": false
+        },
+        {
+          "root": "57-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-10-26",
+          "yes": true
+        },
+        {
+          "root": "57-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-09-27",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s058",
+      "name": "Meadow Park Pediatrics",
+      "specialty": "allergy",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 50,
+      "days": 26,
+      "evidence": [
+        {
+          "root": "58-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-08-18",
+          "yes": true
+        },
+        {
+          "root": "58-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-16",
+          "yes": true
+        },
+        {
+          "root": "58-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-06",
+          "yes": false
+        },
+        {
+          "root": "58-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-09-25",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s059",
+      "name": "Meadow Bay Pediatrics",
+      "specialty": "allergy",
+      "min_age": 0,
+      "max_age": 18,
+      "minutes": 18,
+      "days": 26,
+      "evidence": [
+        {
+          "root": "59-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-12-16",
+          "yes": true
+        },
+        {
+          "root": "59-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-01-21",
+          "yes": true
+        },
+        {
+          "root": "59-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-12-02",
+          "yes": false
+        },
+        {
+          "root": "59-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-21",
+          "yes": false
+        },
+        {
+          "root": "59-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-11-30",
+          "yes": true
+        },
+        {
+          "root": "59-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-12-17",
+          "yes": false
+        },
+        {
+          "root": "59-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-10-24",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s060",
+      "name": "Amber Hollow Pediatrics",
+      "specialty": "allergy",
+      "min_age": 0,
+      "max_age": 18,
+      "minutes": 23,
+      "days": 19,
+      "evidence": [
+        {
+          "root": "60-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-03",
+          "yes": false
+        },
+        {
+          "root": "60-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-07-25",
+          "yes": true
+        },
+        {
+          "root": "60-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-01",
+          "yes": false
+        },
+        {
+          "root": "60-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-08-12",
+          "yes": false
+        },
+        {
+          "root": "60-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-11",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s061",
+      "name": "Wren Hill Pediatrics",
+      "specialty": "allergy",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 8,
+      "days": 47,
+      "evidence": [
+        {
+          "root": "61-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-07-27",
+          "yes": true
+        },
+        {
+          "root": "61-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-26",
+          "yes": false
+        },
+        {
+          "root": "61-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-08-18",
+          "yes": false
+        },
+        {
+          "root": "61-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-14",
+          "yes": false
+        },
+        {
+          "root": "61-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-06-03",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s062",
+      "name": "Iris Bend Pediatrics",
+      "specialty": "allergy",
+      "min_age": 4,
+      "max_age": 18,
+      "minutes": 48,
+      "days": 110,
+      "evidence": [
+        {
+          "root": "62-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-11-26",
+          "yes": true
+        },
+        {
+          "root": "62-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-19",
+          "yes": true
+        },
+        {
+          "root": "62-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-07-06",
+          "yes": true
+        },
+        {
+          "root": "62-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-18",
+          "yes": true
+        },
+        {
+          "root": "62-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-04",
+          "yes": true
+        },
+        {
+          "root": "62-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-08",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s063",
+      "name": "River Bend Pediatrics",
+      "specialty": "allergy",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 50,
+      "days": 20,
+      "evidence": [
+        {
+          "root": "63-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-09-18",
+          "yes": false
+        },
+        {
+          "root": "63-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-07-07",
+          "yes": true
+        },
+        {
+          "root": "63-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-12",
+          "yes": false
+        },
+        {
+          "root": "63-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-13",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s064",
+      "name": "Hazel Bend Pediatrics",
+      "specialty": "allergy",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 45,
+      "days": 8,
+      "evidence": [
+        {
+          "root": "64-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-12-13",
+          "yes": true
+        },
+        {
+          "root": "64-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-07-17",
+          "yes": false
+        },
+        {
+          "root": "64-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-09-18",
+          "yes": false
+        },
+        {
+          "root": "64-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-08-03",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s065",
+      "name": "Maple Field Pediatrics",
+      "specialty": "allergy",
+      "min_age": 4,
+      "max_age": 18,
+      "minutes": 11,
+      "days": 45,
+      "evidence": [
+        {
+          "root": "65-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-07",
+          "yes": true
+        },
+        {
+          "root": "65-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-12-16",
+          "yes": true
+        },
+        {
+          "root": "65-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-15",
+          "yes": true
+        },
+        {
+          "root": "65-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-16",
+          "yes": true
+        },
+        {
+          "root": "65-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-12-02",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s066",
+      "name": "River Bay Pediatrics",
+      "specialty": "allergy",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 6,
+      "days": 57,
+      "evidence": [
+        {
+          "root": "66-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-07-29",
+          "yes": false
+        },
+        {
+          "root": "66-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-07-30",
+          "yes": true
+        },
+        {
+          "root": "66-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-21",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s067",
+      "name": "Birch Ridge Pediatrics",
+      "specialty": "allergy",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 56,
+      "days": 91,
+      "evidence": [
+        {
+          "root": "67-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-15",
+          "yes": true
+        },
+        {
+          "root": "67-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-22",
+          "yes": true
+        },
+        {
+          "root": "67-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-10-27",
+          "yes": true
+        },
+        {
+          "root": "67-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-04",
+          "yes": true
+        },
+        {
+          "root": "67-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-12-16",
+          "yes": true
+        },
+        {
+          "root": "67-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-23",
+          "yes": false
+        },
+        {
+          "root": "67-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-06-22",
+          "yes": false
+        },
+        {
+          "root": "67-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-24",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s068",
+      "name": "Meadow Vale Pediatrics",
+      "specialty": "allergy",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 16,
+      "days": 32,
+      "evidence": [
+        {
+          "root": "68-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-16",
+          "yes": true
+        },
+        {
+          "root": "68-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-12-15",
+          "yes": true
+        },
+        {
+          "root": "68-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-23",
+          "yes": true
+        },
+        {
+          "root": "68-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-05-01",
+          "yes": true
+        },
+        {
+          "root": "68-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-07-03",
+          "yes": true
+        },
+        {
+          "root": "68-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-12-08",
+          "yes": true
+        },
+        {
+          "root": "68-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-06",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s069",
+      "name": "Poppy Bend Pediatrics",
+      "specialty": "allergy",
+      "min_age": 4,
+      "max_age": 18,
+      "minutes": 45,
+      "days": 31,
+      "evidence": [
+        {
+          "root": "69-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-04",
+          "yes": false
+        },
+        {
+          "root": "69-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-08-16",
+          "yes": false
+        },
+        {
+          "root": "69-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-08-14",
+          "yes": false
+        },
+        {
+          "root": "69-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-08",
+          "yes": true
+        },
+        {
+          "root": "69-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-08-02",
+          "yes": true
+        },
+        {
+          "root": "69-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-14",
+          "yes": false
+        },
+        {
+          "root": "69-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-05-12",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s070",
+      "name": "Hazel Glen Pediatrics",
+      "specialty": "allergy",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 36,
+      "days": 17,
+      "evidence": [
+        {
+          "root": "70-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-10-06",
+          "yes": false
+        },
+        {
+          "root": "70-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-07-11",
+          "yes": false
+        },
+        {
+          "root": "70-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-08",
+          "yes": false
+        },
+        {
+          "root": "70-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-04-07",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s071",
+      "name": "Cloud Orchard Pediatrics",
+      "specialty": "allergy",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 15,
+      "days": 57,
+      "evidence": [
+        {
+          "root": "71-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-10-30",
+          "yes": false
+        },
+        {
+          "root": "71-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-12-01",
+          "yes": false
+        },
+        {
+          "root": "71-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-12-11",
+          "yes": false
+        },
+        {
+          "root": "71-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-12-07",
+          "yes": true
+        },
+        {
+          "root": "71-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-28",
+          "yes": true
+        },
+        {
+          "root": "71-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-09-05",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s072",
+      "name": "Lily Vale Pediatrics",
+      "specialty": "cardio",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 12,
+      "days": 52,
+      "evidence": [
+        {
+          "root": "72-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-12-01",
+          "yes": true
+        },
+        {
+          "root": "72-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-05",
+          "yes": true
+        },
+        {
+          "root": "72-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-07-11",
+          "yes": false
+        },
+        {
+          "root": "72-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-07",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s073",
+      "name": "Willow Hollow Pediatrics",
+      "specialty": "cardio",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 10,
+      "days": 10,
+      "evidence": [
+        {
+          "root": "73-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-30",
+          "yes": true
+        },
+        {
+          "root": "73-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-12-13",
+          "yes": false
+        },
+        {
+          "root": "73-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-17",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s074",
+      "name": "Iris Hollow Pediatrics",
+      "specialty": "cardio",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 42,
+      "days": 13,
+      "evidence": [
+        {
+          "root": "74-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-03-26",
+          "yes": false
+        },
+        {
+          "root": "74-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-17",
+          "yes": false
+        },
+        {
+          "root": "74-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-11-06",
+          "yes": false
+        },
+        {
+          "root": "74-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-19",
+          "yes": true
+        },
+        {
+          "root": "74-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-11",
+          "yes": true
+        },
+        {
+          "root": "74-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-08-29",
+          "yes": false
+        },
+        {
+          "root": "74-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-17",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s075",
+      "name": "Cloud Vale Pediatrics",
+      "specialty": "cardio",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 22,
+      "days": 7,
+      "evidence": [
+        {
+          "root": "75-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-05",
+          "yes": false
+        },
+        {
+          "root": "75-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-09-02",
+          "yes": true
+        },
+        {
+          "root": "75-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-09",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s076",
+      "name": "Grove Ridge Pediatrics",
+      "specialty": "cardio",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 35,
+      "days": 13,
+      "evidence": [
+        {
+          "root": "76-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-29",
+          "yes": false
+        },
+        {
+          "root": "76-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-04-07",
+          "yes": false
+        },
+        {
+          "root": "76-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-09-19",
+          "yes": false
+        },
+        {
+          "root": "76-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-12-07",
+          "yes": false
+        },
+        {
+          "root": "76-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-14",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s077",
+      "name": "Cedar Landing Pediatrics",
+      "specialty": "cardio",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 7,
+      "days": 14,
+      "evidence": [
+        {
+          "root": "77-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-12-07",
+          "yes": true
+        },
+        {
+          "root": "77-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-12",
+          "yes": false
+        },
+        {
+          "root": "77-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-08",
+          "yes": true
+        },
+        {
+          "root": "77-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-10-02",
+          "yes": true
+        },
+        {
+          "root": "77-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-06-18",
+          "yes": true
+        },
+        {
+          "root": "77-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-09",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s078",
+      "name": "Willow Falls Pediatrics",
+      "specialty": "cardio",
+      "min_age": 4,
+      "max_age": 18,
+      "minutes": 23,
+      "days": 11,
+      "evidence": [
+        {
+          "root": "78-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-09",
+          "yes": true
+        },
+        {
+          "root": "78-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-10-30",
+          "yes": true
+        },
+        {
+          "root": "78-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-28",
+          "yes": true
+        },
+        {
+          "root": "78-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-13",
+          "yes": true
+        },
+        {
+          "root": "78-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-12-14",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s079",
+      "name": "Laurel Orchard Pediatrics",
+      "specialty": "cardio",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 33,
+      "days": 25,
+      "evidence": [
+        {
+          "root": "79-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-06",
+          "yes": true
+        },
+        {
+          "root": "79-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-12-01",
+          "yes": true
+        },
+        {
+          "root": "79-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-10-21",
+          "yes": true
+        },
+        {
+          "root": "79-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-11-12",
+          "yes": false
+        },
+        {
+          "root": "79-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-11-24",
+          "yes": false
+        },
+        {
+          "root": "79-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-07-14",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s080",
+      "name": "Birch Field Pediatrics",
+      "specialty": "cardio",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 29,
+      "days": 33,
+      "evidence": [
+        {
+          "root": "80-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-10-13",
+          "yes": false
+        },
+        {
+          "root": "80-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-14",
+          "yes": false
+        },
+        {
+          "root": "80-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-11-14",
+          "yes": false
+        },
+        {
+          "root": "80-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-07-22",
+          "yes": false
+        },
+        {
+          "root": "80-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-12",
+          "yes": false
+        },
+        {
+          "root": "80-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-09-19",
+          "yes": true
+        },
+        {
+          "root": "80-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-14",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s081",
+      "name": "Hazel Point Pediatrics",
+      "specialty": "cardio",
+      "min_age": 0,
+      "max_age": 18,
+      "minutes": 12,
+      "days": 9,
+      "evidence": [
+        {
+          "root": "81-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-17",
+          "yes": true
+        },
+        {
+          "root": "81-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-29",
+          "yes": true
+        },
+        {
+          "root": "81-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-11-11",
+          "yes": true
+        },
+        {
+          "root": "81-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-09-19",
+          "yes": true
+        },
+        {
+          "root": "81-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-12-05",
+          "yes": true
+        },
+        {
+          "root": "81-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2025-12-24",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s082",
+      "name": "Meadow Landing Pediatrics",
+      "specialty": "cardio",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 30,
+      "days": 5,
+      "evidence": [
+        {
+          "root": "82-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-08",
+          "yes": true
+        },
+        {
+          "root": "82-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-15",
+          "yes": true
+        },
+        {
+          "root": "82-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-07-30",
+          "yes": true
+        },
+        {
+          "root": "82-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-12",
+          "yes": true
+        },
+        {
+          "root": "82-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-10-12",
+          "yes": true
+        },
+        {
+          "root": "82-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-07-05",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s083",
+      "name": "Iris Vale Pediatrics",
+      "specialty": "cardio",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 18,
+      "days": 23,
+      "evidence": [
+        {
+          "root": "83-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-10",
+          "yes": true
+        },
+        {
+          "root": "83-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-23",
+          "yes": true
+        },
+        {
+          "root": "83-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-10-22",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s084",
+      "name": "River Vale Pediatrics",
+      "specialty": "cardio",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 14,
+      "days": 23,
+      "evidence": [
+        {
+          "root": "84-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-04-28",
+          "yes": false
+        },
+        {
+          "root": "84-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-11-03",
+          "yes": false
+        },
+        {
+          "root": "84-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-22",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s085",
+      "name": "Hazel Harbor Pediatrics",
+      "specialty": "cardio",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 25,
+      "days": 11,
+      "evidence": [
+        {
+          "root": "85-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-07-18",
+          "yes": false
+        },
+        {
+          "root": "85-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-02-27",
+          "yes": false
+        },
+        {
+          "root": "85-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-11-23",
+          "yes": false
+        },
+        {
+          "root": "85-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-03",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s086",
+      "name": "Cloud Bend Pediatrics",
+      "specialty": "cardio",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 20,
+      "days": 9,
+      "evidence": [
+        {
+          "root": "86-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-11",
+          "yes": true
+        },
+        {
+          "root": "86-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-07-13",
+          "yes": true
+        },
+        {
+          "root": "86-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-15",
+          "yes": false
+        },
+        {
+          "root": "86-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-08",
+          "yes": false
+        },
+        {
+          "root": "86-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-09-22",
+          "yes": false
+        },
+        {
+          "root": "86-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-22",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s087",
+      "name": "Briar Point Pediatrics",
+      "specialty": "cardio",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 24,
+      "days": 25,
+      "evidence": [
+        {
+          "root": "87-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-07",
+          "yes": true
+        },
+        {
+          "root": "87-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-05-11",
+          "yes": true
+        },
+        {
+          "root": "87-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-10",
+          "yes": false
+        },
+        {
+          "root": "87-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-11-18",
+          "yes": false
+        },
+        {
+          "root": "87-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-01",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s088",
+      "name": "Birch Point Pediatrics",
+      "specialty": "cardio",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 33,
+      "days": 60,
+      "evidence": [
+        {
+          "root": "88-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-04-01",
+          "yes": true
+        },
+        {
+          "root": "88-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-02",
+          "yes": false
+        },
+        {
+          "root": "88-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-04",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s089",
+      "name": "Lily Falls Pediatrics",
+      "specialty": "cardio",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 25,
+      "days": 21,
+      "evidence": [
+        {
+          "root": "89-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-08-12",
+          "yes": false
+        },
+        {
+          "root": "89-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-10-24",
+          "yes": false
+        },
+        {
+          "root": "89-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-26",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s090",
+      "name": "Briar Orchard Pediatrics",
+      "specialty": "cardio",
+      "min_age": 4,
+      "max_age": 18,
+      "minutes": 36,
+      "days": 34,
+      "evidence": [
+        {
+          "root": "90-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-07",
+          "yes": true
+        },
+        {
+          "root": "90-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-10-27",
+          "yes": true
+        },
+        {
+          "root": "90-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-04",
+          "yes": false
+        },
+        {
+          "root": "90-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-09-30",
+          "yes": false
+        },
+        {
+          "root": "90-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-03",
+          "yes": true
+        },
+        {
+          "root": "90-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-02-17",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s091",
+      "name": "Coral Landing Pediatrics",
+      "specialty": "cardio",
+      "min_age": 0,
+      "max_age": 18,
+      "minutes": 2,
+      "days": 28,
+      "evidence": [
+        {
+          "root": "91-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-20",
+          "yes": true
+        },
+        {
+          "root": "91-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-28",
+          "yes": false
+        },
+        {
+          "root": "91-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-28",
+          "yes": false
+        },
+        {
+          "root": "91-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-12-13",
+          "yes": false
+        },
+        {
+          "root": "91-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-03-28",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s092",
+      "name": "Pine Field Pediatrics",
+      "specialty": "cardio",
+      "min_age": 0,
+      "max_age": 18,
+      "minutes": 56,
+      "days": 20,
+      "evidence": [
+        {
+          "root": "92-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-06-19",
+          "yes": true
+        },
+        {
+          "root": "92-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-16",
+          "yes": true
+        },
+        {
+          "root": "92-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-12",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s093",
+      "name": "Elm Falls Pediatrics",
+      "specialty": "cardio",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 15,
+      "days": 115,
+      "evidence": [
+        {
+          "root": "93-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-25",
+          "yes": false
+        },
+        {
+          "root": "93-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-12-15",
+          "yes": false
+        },
+        {
+          "root": "93-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-01",
+          "yes": false
+        },
+        {
+          "root": "93-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2025-07-05",
+          "yes": false
+        },
+        {
+          "root": "93-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-12-14",
+          "yes": false
+        },
+        {
+          "root": "93-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-02-23",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s094",
+      "name": "Poppy Glen Pediatrics",
+      "specialty": "cardio",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 43,
+      "days": 31,
+      "evidence": [
+        {
+          "root": "94-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-16",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s095",
+      "name": "Lily Field Pediatrics",
+      "specialty": "cardio",
+      "min_age": 0,
+      "max_age": 18,
+      "minutes": 29,
+      "days": 51,
+      "evidence": [
+        {
+          "root": "95-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-06-29",
+          "yes": true
+        },
+        {
+          "root": "95-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-10-30",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s096",
+      "name": "Laurel Bend Pediatrics",
+      "specialty": "cardio",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 14,
+      "days": 25,
+      "evidence": [
+        {
+          "root": "96-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-17",
+          "yes": false
+        },
+        {
+          "root": "96-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-07-25",
+          "yes": false
+        },
+        {
+          "root": "96-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-12-06",
+          "yes": false
+        },
+        {
+          "root": "96-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-17",
+          "yes": true
+        },
+        {
+          "root": "96-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-09-08",
+          "yes": true
+        },
+        {
+          "root": "96-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-26",
+          "yes": false
+        },
+        {
+          "root": "96-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-11",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s097",
+      "name": "Wren Falls Pediatrics",
+      "specialty": "cardio",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 26,
+      "days": 14,
+      "evidence": [
+        {
+          "root": "97-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-11-04",
+          "yes": true
+        },
+        {
+          "root": "97-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-12-05",
+          "yes": true
+        },
+        {
+          "root": "97-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-16",
+          "yes": true
+        },
+        {
+          "root": "97-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-06-07",
+          "yes": true
+        },
+        {
+          "root": "97-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-12-17",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s098",
+      "name": "Spruce Falls Pediatrics",
+      "specialty": "cardio",
+      "min_age": 4,
+      "max_age": 18,
+      "minutes": 76,
+      "days": 47,
+      "evidence": [
+        {
+          "root": "98-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-08-10",
+          "yes": false
+        },
+        {
+          "root": "98-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-07-01",
+          "yes": true
+        },
+        {
+          "root": "98-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-09-05",
+          "yes": false
+        },
+        {
+          "root": "98-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-23",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s099",
+      "name": "Coral Vale Pediatrics",
+      "specialty": "cardio",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 16,
+      "days": 62,
+      "evidence": [
+        {
+          "root": "99-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-02",
+          "yes": true
+        },
+        {
+          "root": "99-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-10-23",
+          "yes": true
+        },
+        {
+          "root": "99-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-11-11",
+          "yes": true
+        },
+        {
+          "root": "99-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-03-23",
+          "yes": false
+        },
+        {
+          "root": "99-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-26",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s100",
+      "name": "Moss Hollow Pediatrics",
+      "specialty": "cardio",
+      "min_age": 0,
+      "max_age": 18,
+      "minutes": 19,
+      "days": 18,
+      "evidence": [
+        {
+          "root": "100-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-12-11",
+          "yes": true
+        },
+        {
+          "root": "100-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-17",
+          "yes": false
+        },
+        {
+          "root": "100-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-12-16",
+          "yes": true
+        },
+        {
+          "root": "100-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-13",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s101",
+      "name": "Elm Orchard Pediatrics",
+      "specialty": "cardio",
+      "min_age": 6,
+      "max_age": 18,
+      "minutes": 38,
+      "days": 97,
+      "evidence": [
+        {
+          "root": "101-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-11-28",
+          "yes": false
+        },
+        {
+          "root": "101-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-11-04",
+          "yes": false
+        },
+        {
+          "root": "101-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-03-20",
+          "yes": true
+        },
+        {
+          "root": "101-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-10",
+          "yes": true
+        },
+        {
+          "root": "101-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-10-03",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s102",
+      "name": "Moss Point Pediatrics",
+      "specialty": "cardio",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 4,
+      "days": 133,
+      "evidence": [
+        {
+          "root": "102-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-10-26",
+          "yes": false
+        },
+        {
+          "root": "102-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-10-02",
+          "yes": false
+        },
+        {
+          "root": "102-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-23",
+          "yes": false
+        },
+        {
+          "root": "102-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-08-24",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s103",
+      "name": "Clover Bend Pediatrics",
+      "specialty": "cardio",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 62,
+      "days": 35,
+      "evidence": [
+        {
+          "root": "103-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-06-17",
+          "yes": false
+        },
+        {
+          "root": "103-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-09-26",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s104",
+      "name": "Moss Glen Pediatrics",
+      "specialty": "cardio",
+      "min_age": 4,
+      "max_age": 18,
+      "minutes": 26,
+      "days": 129,
+      "evidence": [
+        {
+          "root": "104-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-04-13",
+          "yes": true
+        },
+        {
+          "root": "104-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-07-23",
+          "yes": true
+        },
+        {
+          "root": "104-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-09-26",
+          "yes": true
+        },
+        {
+          "root": "104-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-09-27",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s105",
+      "name": "Lily Harbor Pediatrics",
+      "specialty": "cardio",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 4,
+      "days": 93,
+      "evidence": [
+        {
+          "root": "105-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-08-28",
+          "yes": true
+        },
+        {
+          "root": "105-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-08-20",
+          "yes": false
+        },
+        {
+          "root": "105-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-14",
+          "yes": true
+        },
+        {
+          "root": "105-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-12-08",
+          "yes": true
+        },
+        {
+          "root": "105-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-11-14",
+          "yes": false
+        }
+      ]
+    },
+    {
+      "id": "s106",
+      "name": "Grove Hollow Pediatrics",
+      "specialty": "cardio",
+      "min_age": 2,
+      "max_age": 18,
+      "minutes": 15,
+      "days": 180,
+      "evidence": [
+        {
+          "root": "106-0-0",
+          "fact": 0,
+          "source": 0,
+          "observed": "2026-12-17",
+          "yes": true
+        },
+        {
+          "root": "106-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-12-14",
+          "yes": true
+        },
+        {
+          "root": "106-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-04-08",
+          "yes": true
+        },
+        {
+          "root": "106-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-11-25",
+          "yes": true
+        },
+        {
+          "root": "106-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-05",
+          "yes": true
+        },
+        {
+          "root": "106-2-0",
+          "fact": 2,
+          "source": 0,
+          "observed": "2026-12-11",
+          "yes": false
+        },
+        {
+          "root": "106-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-13",
+          "yes": false
+        },
+        {
+          "root": "106-2-2",
+          "fact": 2,
+          "source": 2,
+          "observed": "2026-12-07",
+          "yes": true
+        }
+      ]
+    },
+    {
+      "id": "s107",
+      "name": "Sage Landing Pediatrics",
+      "specialty": "cardio",
+      "min_age": 10,
+      "max_age": 18,
+      "minutes": 2,
+      "days": 16,
+      "evidence": [
+        {
+          "root": "107-0-1",
+          "fact": 0,
+          "source": 1,
+          "observed": "2026-12-13",
+          "yes": true
+        },
+        {
+          "root": "107-0-2",
+          "fact": 0,
+          "source": 2,
+          "observed": "2026-09-05",
+          "yes": true
+        },
+        {
+          "root": "107-1-0",
+          "fact": 1,
+          "source": 0,
+          "observed": "2026-12-12",
+          "yes": true
+        },
+        {
+          "root": "107-1-1",
+          "fact": 1,
+          "source": 1,
+          "observed": "2026-08-19",
+          "yes": true
+        },
+        {
+          "root": "107-1-2",
+          "fact": 1,
+          "source": 2,
+          "observed": "2026-11-25",
+          "yes": true
+        },
+        {
+          "root": "107-2-1",
+          "fact": 2,
+          "source": 1,
+          "observed": "2026-11-24",
+          "yes": false
+        }
+      ]
+    }
+  ]
+}

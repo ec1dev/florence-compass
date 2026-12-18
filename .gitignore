@@ -1,0 +1,8 @@
+__pycache__/
+*.sqlite*
+.venv/
+.env
+.replay/
+.slate-replay/
+.DS_Store
+captures/
