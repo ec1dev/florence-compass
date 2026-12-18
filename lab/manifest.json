@@ -1,0 +1,35 @@
+{
+  "seed": 218293688275145990377668767589665385536,
+  "n": 100000,
+  "stress": 12500,
+  "scenarios": [
+    "reference",
+    "matched",
+    "clean",
+    "old",
+    "sparse",
+    "hidden_copies",
+    "stale_positives",
+    "shared_error",
+    "fast_turnover",
+    "shock",
+    "small_pool",
+    "low_access",
+    "unreliable_answers",
+    "different_families",
+    "wait_noise",
+    "coupled",
+    "bad_sources"
+  ],
+  "batch": 2000,
+  "sha256": {
+    "engine.py": "945e4e0593a2aa44aadb804dc17205f629fadc5644507b3c93f70d89f2e40e16",
+    "probe.py": "077cf31f93fa11935e92661b4064c29d14bcd88a4795786e68f797ba9298664e",
+    "store.py": "8942e602051c4f31f4eee7da5995d843292dfb5035c28e319b6615db848c57ca",
+    "study.py": "1f51c6a85c10c58f611f19c0d642c17b7ca8daf38354578a0aa182dcbc558246",
+    "test_lab.py": "4a036a2e3d60a2a992355052c2f9c3699b0ecab6a45d45ed11f208907b5ca592",
+    "worlds.py": "6e50466efde505d724ddeacd6e225445dbb43142b5299a6f5df79a231e9d3de5"
+  },
+  "numpy": "2.3.5",
+  "python": "3.12.16"
+}
