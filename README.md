@@ -57,7 +57,7 @@ I started with a simulation of changing listings and noisy reports, then compare
 - **Language.** Familiar words in unexpected combinations can still hide a requirement. Extra checks can also interrupt a tired parent. Test new fictional wording with independent reviewers.
 - **Coverage.** Three specialties and two Juniper plans are modeled. A listed office can still be wrong. A live system would need exact network IDs and independent confirmation.
 - **Memory.** A seven-day browser cookie points to local state. Clearing a plan stops reuse and keeps history. Real deployment needs family authentication, retention rules, backups and recovery.
-- **Accessibility.** Client logic was exercised against the API. Actual mobile layout, keyboard navigation and VoiceOver still need device testing.
+- **Accessibility.** [Chromium and WebKit passed](https://github.com/ec1dev/florence-compass/actions/runs/50206311447) at 320 CSS pixels with 200% text. Next, test one-handed use, keyboard navigation and VoiceOver on a physical phone.
 
 ## Check the build
 
