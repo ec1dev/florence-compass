@@ -16,9 +16,10 @@ python -m pip install playwright
 python -m playwright install chromium webkit
 python tests/browser.py chromium
 python tests/browser.py webkit
+python tests/tour.py
 ```
 
-Set `CAPTURE=captures` for optional screenshots. Browser checks include 320 CSS pixels, 200% text, 44-pixel minimum button sizes, focus after clarification, draft recovery, a dropped reply after a successful save, and an outdated saved office. These checks cannot establish screen reader usability.
+The tour creates [seven screenshots](../preview/README.md) under `captures/` in a fresh session. Set `CAPTURE=captures` for additional browser layout screenshots. Browser checks include 320 CSS pixels, 200% text, 44-pixel minimum button sizes, focus after clarification, draft recovery, a dropped reply after a successful save, and an outdated saved office. These checks cannot establish screen reader usability.
 
 ## What passed and what it cost
 
@@ -31,7 +32,7 @@ The [runner](verify.py) pins the seeds used here. “Exact” means the expected
 | Controlled combinations of requests and corrections | 3,940 of 4,000 exact, zero incorrect completions |
 | Paired wording test across 2,048 base requests | All unsupported additions paused. 256 harmless additions also triggered a question. |
 | [Dialogue boundaries](boundaries.py) | 480 specialty selections kept the right limit. 225 other-person requests, 504 unknown-plan requests and 18 access requirements paused. |
-| [Ranking](invariants.py) | 3,024 combinations checked against eligibility and ordering rules. The fixed directory regenerated from its seed. |
+| [Ranking](invariants.py) | 3,024 combinations checked against eligibility and ordering rules. All 521 plan questions previewed the correct first difference, including changes at ranks two and three. The fixed directory regenerated from its seed. |
 | [Session replay](sequences.py) | 600 operations across three sessions, including 79 retries, 70 stale commands and 65 invalid actions |
 
 The [insurance cases](boundaries.py) cross eight invented names, 21 phrasings and three previous plan states. The test checks the next search too. “We just switched to First Care” used to slip through because both words could appear in ordinary requests. The parser now checks plan declarations and changes as well as “takes” and “accepts”. Unfamiliar sentence structures can still require manual correction.
