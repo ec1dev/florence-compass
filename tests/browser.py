@@ -127,6 +127,18 @@ def run(url,engine):
         title('Which Juniper plan does Sam have?')
         click('Juniper PPO')
         title('A place to start')
+        click("← New search")
+        title("What kind of care does Sam need?")
+        enter("cardiologist? we just switched to First Care")
+        title("Let’s adjust the search")
+        expect(page.locator('#content')).to_contain_text('paused')
+        expect(page.locator('article')).to_have_count(0)
+        page.reload()
+        title("Let’s adjust the search")
+        enter("neuro")
+        title("Which Juniper plan does Sam have?")
+        click("Juniper PPO")
+        title("A place to start")
         request = "neuro within 25 minutes or a cardiologist in 2 weeks"
         for key, keep, omit in [('neuro','25 min drive','14 days'),('cardio','14 days','25 min drive')]:
             click("← New search")

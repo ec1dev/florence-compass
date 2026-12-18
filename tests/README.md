@@ -30,13 +30,22 @@ The [runner](verify.py) pins the seeds used here. “Exact” means the expected
 | Shuffled requests with typos | 1,783 of 2,000 exact, zero incorrect completions |
 | Controlled combinations of requests and corrections | 3,940 of 4,000 exact, zero incorrect completions |
 | Paired wording test across 2,048 base requests | All unsupported additions paused. 256 harmless additions also triggered a question. |
-| [Dialogue boundaries](boundaries.py) | 480 specialty selections kept the right limit. 180 other-person requests, 45 unknown-plan requests and 18 access requirements paused. |
+| [Dialogue boundaries](boundaries.py) | 480 specialty selections kept the right limit. 225 other-person requests, 504 unknown-plan requests and 18 access requirements paused. |
 | [Ranking](invariants.py) | 3,024 combinations checked against eligibility and ordering rules. The fixed directory regenerated from its seed. |
 | [Session replay](sequences.py) | 600 operations across three sessions, including 79 retries, 70 stale commands and 65 invalid actions |
+
+The [insurance cases](boundaries.py) cross eight invented names, 21 phrasings and three previous plan states. The test checks the next search too. “We just switched to First Care” used to slip through because both words could appear in ordinary requests. The parser now checks plan declarations and changes as well as “takes” and “accepts”. Unfamiliar sentence structures can still require manual correction.
 
 The [paired wording test](scope.py) repeats 16 phrases per class with different base requests. Disabling the final wording check let 896 unsupported requests through. With it enabled, phrases like “had a rough night” occasionally cost another tap. The authored cases have been used during development, and the generated examples share templates. These figures measure regression behavior on those cases. Novel phrases can still break the parser.
 
 For a new draw, run `python tests/utterances.py` or `python tests/boundaries.py`. Each prints the OS-generated seed. Replay with `python tests/utterances.py --seed NUMBER` or `python tests/boundaries.py NUMBER`. The [quantitative study](../lab/README.md) evaluates different questions about ranking and information value.
+
+After the carrier changes, a fresh OS seed gave 1,786 of 2,000 exact typo cases and 9,862 of 10,000 exact mixed requests, with zero incorrect completions under the same scoring rules. Replay that draw with the commands below.
+
+```sh
+python tests/language.py 258610649182101135882460114172340256797
+python tests/utterances.py --seed 258610649182101135882460114172340256797 --n 10000
+```
 
 ## Try to break it by hand
 
