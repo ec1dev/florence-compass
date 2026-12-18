@@ -1,4 +1,4 @@
-# Florence Compass
+# <img src="assets/mark.svg" width="30" height="30" alt=""> Florence Compass
 
 **Which pediatric office should I check first?** Compass helps Dana find care for Sam, age seven, on a phone. It compares dated reports about insurance and new patients, shows the tradeoff between travel and wait time, and remembers the offices she saves. Every person, plan, office and report is fictional. No one is contacted.
 
@@ -35,7 +35,7 @@ flowchart TD
   H -->|Show backups| D
 ```
 
-In 100,000 simulated searches, asking about a missing plan only when the first choice changed saved **15.03 questions per 100 searches** with the same first-choice outcomes as always asking when missing. A separate experiment showed that this shortcut could hurt backup lists. Compass checks again when Dana expands the list.
+In 100,000 simulated searches, asking about a missing plan only when the first choice changed saved **15.03 questions per 100 searches** with the same first-choice outcomes as always asking when missing. A separate experiment showed that this shortcut could hurt backup lists. Compass checks again when Dana expands the list. [See the paired comparisons and limitations.](lab/README.md)
 
 ## How it works
 

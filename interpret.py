@@ -26,6 +26,10 @@ for i, tens in enumerate(TENS, 2):
         VALUES[tens+' '+ones] = 10*i+j
 WORDS = '|'.join(sorted(VALUES, key=len, reverse=True)).replace(' ', '[ -]')
 TIME_WORD = re.compile(r'\b('+WORDS+r')(?=[ -]?(?:'+UNITS+r')\b)')
+AGE_MENTION = re.compile(
+    r'\b(?:age[d]?\s*[:=]?\s*(\d+|'+WORDS+r')|'
+    r'(\d+|'+WORDS+r')[ -]?(?:y[ ./]?o|(?:yr|year)s?[ -]old))\b'
+)
 DURATION = re.compile(r'\b(\d+)\s*[- ]?\s*('+UNITS+r')\b')
 MORE = 'Please give a maximum drive in minutes or a maximum wait in days.'
 LIMIT = 'Please give a single whole number for each limit, like 30 minutes or 3 weeks.'
@@ -125,14 +129,54 @@ PLAN_WORDS = re.compile(
 )
 
 
-# Check the object of a coverage request, even if every word is familiar.
-# "First Care" and "New Life" must not be interpreted as generic plan names.
+# Do not infer a named carrier from individual tokens. An unknown name can
+# consist entirely of ordinary search words. Check the phrase after the verb,
+# the object of a plan declaration, and names before "insurance" or "plan".
 COVERAGE_OBJECT = re.compile(
     r"\b(?:takes?|accepts?|accepting|taking|covered by|in[- ]network with)\s+"
-    r"(?!on\b|(?:a |any )?new patients?\b|new kids\b|(?:my |our |his |the |an? )?"
-    r"(?:juniper|insurance|coverage|plan|network|ppo|hmo)\b)"
-    r"(?!me\b|us\b|him\b|sam\b|[0-9])\w+"
+    r"(?!on\b|(?:a |any )?new patients?\b|new kids\b|me\b|us\b|him\b|sam\b|[0-9])"
 )
+COVERAGE_DECLARATION = re.compile(
+    r"\b(?:(?:switched|changed|switching|changing|moved) (?:from [^,;?]{1,60}? )?to |"
+    r"(?:insurance|plan|insurer|coverage|carrier)\b(?: (?:is|was|will be)\b|\s*[:=]) *(?:now )?|"
+    r"(?:were|we are|i am|im|sam is|sams|now) (?:with|on) |(?<!hold )on )"
+)
+FAMILY_DECLARATION = re.compile(r"\b(?:i have|we have|sam has|we use) ")
+NAMED_PLAN = re.compile(r"\b([a-z]+) (?:insurance|plan)\b")
+GENERIC_PLAN = re.compile(
+    r"(?:(?:my|our|his|the|a|an|same|old|new|current|health) )*"
+    r"(?:juniper|insurance|coverage|plan|network|ppo|hmo)\b"
+)
+
+
+def unsupported_plan(s):
+    normal_plan = PLAN.sub(lambda m: 'ppo' if m[0][0] == 'p' else 'hmo', s)
+    for pattern in (COVERAGE_OBJECT, COVERAGE_DECLARATION, FAMILY_DECLARATION):
+        for match in pattern.finditer(normal_plan):
+            rest = normal_plan[match.end():].lstrip()
+            if not re.match(r"[a-z]", rest) or GENERIC_PLAN.match(rest):
+                continue
+            if pattern == FAMILY_DECLARATION:
+                # A family can also have a time limit or an appointment.
+                if TIME_WORD.match(rest) or re.search(r"\b(?:can|could|may) $", normal_plan[:match.start()]):
+                    continue
+                if re.match(r"(?:a |an )?(?:(?:long|short) )?(?:appointment|visit|drive|wait|"
+                            r"question|doctor|specialist|hour|week|day)\b", rest):
+                    continue
+                if mentions(re.sub(r"^an? ", "", rest).split(" ")[0])[0]:
+                    continue
+            if pattern == COVERAGE_DECLARATION and re.match(
+                    r"(?:(?:a |the )?(?:bus|tram|train|weekday|weekend|sliding scale)|foot|"
+                    r"us|hand|different|unknown|expired|cancelled|changed|lost|not|no longer)\b", rest):
+                continue
+            return True
+    modifiers = {"my", "our", "his", "the", "a", "an", "same", "old", "new", "current",
+                 "this", "health", "insurance", "juniper", "ppo", "hmo", "no", "without",
+                 "friends", "sisters", "brothers", "neighbors", "sams", "family",
+                 "different", "other", "changed", "switched", "lost", "on", "unknown"}
+    # In run-on text a specialty may directly precede "insurance is ...".
+    return any(m[1] not in modifiers and not mentions(m[1])[0]
+               for m in NAMED_PLAN.finditer(normal_plan))
 
 
 def constraint_problem(s):
@@ -143,6 +187,9 @@ def constraint_problem(s):
                  r'delete (?:everything|all)|book|schedule (?:an?|the)|send|call|text|email|fax|'
                  r'cancel|remind|phone|diagnose|diagnosis|refill|urgent|medication|dosage|prescribe)\b',s):
         return 'I can find an office. I can’t send messages, book a visit or give medical advice.'
+    for age in AGE_MENTION.finditer(s):
+        if (age[1] or age[2]) not in ("7", "seven"):
+            return AGE
     if RECIPIENT.search(re.sub(r'[ #–—-]+', ' ', s)):
         return AGE
     if re.search(r'\b(?:(?:his|her|their|sams) (?:brothers?|sisters?|siblings?|cousins?|friends?)|'
@@ -152,7 +199,7 @@ def constraint_problem(s):
     if re.search(r'\b(?:adult|for me|for myself|my (?:daughter|wife|husband|other|mom|dad|niece|'
                  r'nephew|youngest|oldest|sister|brother|cousin|partner)|for us both|not (?:for )?sam|someone else)\b',s):
         return AGE
-    if COVERAGE_OBJECT.search(PLAN.sub(lambda m: 'ppo' if m[0][0]=='p' else 'hmo', s)):
+    if unsupported_plan(s):
         return PLAN_LIMIT
     if re.search(r'\b(?:in[- ]network with (?!juniper)|medicaid|medicare|aetna|blue cross|cigna|'
                  r'united healthcare|different insurance|other insurance|no insurance|self pay|'
@@ -177,7 +224,8 @@ def constraint_problem(s):
     return None
 
 def limits(s, result):
-    s = re.sub(r'\b(?:7|seven)[ -]years?[ -]old\b','',s)
+    # Nonmatching ages were rejected before splitting the request.
+    s = AGE_MENTION.sub("", s)
     if re.search(r'\b(?:\d+|[a-z]+)[ -]years?[ -]old\b',s):
         return AGE
     if re.search(r'\b(?:under|less than)\s+half\b|\b(?:half|quarter) (?:a )?(?:week|day)\b',s):
@@ -312,7 +360,7 @@ looking find needs need want wanna show looking try do does make see treat treat
 near nearby nearer nearest closest close closer here away home prefer preferred
 earliest earlier asap soon sooner soonest quickly fastest next available availability
 opening first visit appointment appointments patient patients new accepting accepts
-takes take accepted accept insurance insured plan plans insurer coverage covered covers
+takes take accepted accept insurance insured plan plans insurer coverage covered covers current
 network juniper ppo hmo p h m o not no anymore longer on changed used to switched
 dont doesnt cant unknown unsure sure if maybe possibly think might remember recall
 instead avoid was is isnt have had expired ended lost dropped got just same still
@@ -337,7 +385,7 @@ for key,labels in [('neuro',['neurology','neuro','neurologist','neurologists']),
     COVERED.update(labels)
 
 def unknown_terms(s):
-    remaining=s.replace('same insurance as before','same insurance')
+    remaining=AGE_MENTION.sub(' ', s).replace('same insurance as before','same insurance')
     remaining=re.sub(r"\b(?:thx|tysm|thanks so much|thank you so much|when(?:ever)? you can|"
                      r"dont mind (?:the|my) typos|sorry (?:for|about) (?:the|my) typos)\b"," ",remaining)
     for pattern in TERMS.values():
@@ -376,7 +424,9 @@ def parse(text, *, review=True):
         review_unknown(text, result)
     # Coverage can be unsupported alongside another issue (such as a time).
     s = normal(text)
-    if (result['problem'] and result['problem'] != AGE and
-            (PLAN_WORDS.search(s) or PLAN.search(s)) and unknown_terms(s)):
+    if result["problem"] == AGE:
+        result.update(plan_hint=None, uncertain_plan=False)
+    elif result["problem"] and (unsupported_plan(s) or
+            ((PLAN_WORDS.search(s) or PLAN.search(s)) and unknown_terms(s))):
         result.update(plan_hint=None, uncertain_plan=True)
     return result
