@@ -57,6 +57,10 @@ def run(url,engine):
         click("Juniper PPO")
         title("Coral Point Pediatrics")
         layout("result")
+        # A shared class name once applied card padding to the insurance SVG.
+        assert page.locator(".facts svg").first.evaluate(
+            "el => getComputedStyle(el).padding === '0px' && el.getBoundingClientRect().width < 28"
+        )
         page.locator('summary').filter(has_text='Why this office?').first.click()
         page.locator('summary').filter(has_text='Where this came from').first.click()
         expect(page.locator('article time').first).to_be_visible()
@@ -147,7 +151,7 @@ def run(url,engine):
         enter("neuro")
         title("Which Juniper plan does Sam have?")
         click("Juniper PPO")
-        title("Coral Point Pediatrics")
+        title("Elm Hill Pediatrics")
         request = "neuro within 25 minutes or a cardiologist in 2 weeks"
         for key, keep, omit in [('neuro','25 min drive','14 days'),('cardio','14 days','25 min drive')]:
             click("← New search")

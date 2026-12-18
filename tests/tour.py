@@ -37,7 +37,6 @@ def capture(url, out):
         def tap(name):
             button = page.get_by_role("button", name=name, exact=True)
             expect(button).to_be_visible()
-            print(name, button.bounding_box(), flush=True)
             button.tap()
 
         def title(text):
@@ -68,17 +67,19 @@ def capture(url, out):
         expect(page.locator("dialog")).to_contain_text("Willow Falls")
         page.locator("dialog [data-action=open]").tap()
         expect(page.locator("dialog h2").first).to_have_text("Willow Falls Pediatrics")
+        drawer = page.locator("dialog")
+        sources = drawer.locator("summary").filter(has_text="Where this came from")
+        sources.tap()
+        expect(drawer.locator("section time").first).to_be_visible()
+        expect(drawer.locator(".report").last).to_be_in_viewport(ratio=1)
+        shot("evidence")
+        sources.tap()
         page.emulate_media(color_scheme="dark")
-        page.locator("dialog .call summary").tap()
-        expect(page.locator("dialog .script")).to_contain_text("Juniper PPO")
+        drawer.locator(".call summary").tap()
+        expect(drawer.locator(".script")).to_contain_text("Juniper PPO")
+        expect(drawer.get_by_role("button", name="Copy questions")).to_be_in_viewport(ratio=1)
         shot("saved")
         page.keyboard.press("Escape")
-        page.emulate_media(color_scheme="light")
-        first = page.locator("article").first
-        first.locator("summary").filter(has_text="Where this came from").tap()
-        expect(first.locator("section time").first).to_be_visible()
-        first.locator(".metrics").evaluate("el => el.scrollIntoView({block:'start'})")
-        shot("evidence")
 
         page = browser.new_page(
             viewport={"width": 1220, "height": 910}, device_scale_factor=1.5,
