@@ -2,7 +2,7 @@
 
 A parent can lose an afternoon to an outdated listing. Asking for every possible detail up front has a cost too. These experiments separate two decisions. Which office has the best evidence today? When does an answer change what we would recommend?
 
-[Research paper](Compass-research.pdf) · [Model and derivations](MATH.md) · [Study protocol](protocol.md) · [Application](../README.md)
+[Research paper](Compass-research.pdf) · [LaTeX source](Compass-research.tex) · [Model and derivations](MATH.md) · [Study protocol](protocol.md) · [Application](../README.md)
 
 ## Reproduce the results
 

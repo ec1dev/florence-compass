@@ -1,0 +1,197 @@
+% Build twice with pdflatex. Numerical inputs are in summary.csv, paired.csv and slates.csv.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,microtype,geometry,tikz}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\geometry{left=1.13in,right=1.13in,top=1in,bottom=1in,footskip=30pt}
+\hypersetup{pdftitle={When does a provider search need the exact insurance plan?},pdfsubject={A paired simulation study of provider ranking and clarification in Florence Compass}}
+\input{glyphtounicode}\pdfgentounicode=1
+\setlength{\parindent}{1.3em}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\tabnote}[1]{\par\vspace{4pt}\begin{minipage}{.98\linewidth}\footnotesize #1\end{minipage}}
+\newcommand{\tabletitle}[1]{\refstepcounter{table}{\small\textsc{Table \thetable.} #1\par}\vspace{6pt}}
+\newcommand{\paperlink}[2]{\href{#1}{#2}}
+\newcommand{\doi}[2]{\paperlink{https://doi.org/#1}{#2}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE When does a provider search need\\[4pt]the exact insurance plan?\par}
+\vspace{10pt}
+{\large A paired simulation study of pediatric specialist search\par}
+\vspace{10pt}
+\textsc{Florence Compass}\quad$\cdot$\quad 17 December 2026
+\end{center}
+\begin{abstract}
+A parent may need to know which office to call before they can check their insurance card. We examine when a search can proceed without the exact plan. In 100,000 simulated searches, asking only when the first choice differed across plans eliminated 15,031 of 59,889 questions. The same searches returned an eligible first office under both policies. This agreement did not extend to backup offices. In a separate two-plan experiment, checking only the first position reduced the frequency of finding at least one eligible office by 0.885 percentage points. Comparing all requested positions restored the original lists. The result depends on the set of possible plans and the reliability of the underlying reports.
+\end{abstract}
+
+\section{The decision facing a parent}
+
+A directory entry can be correct about a practice and wrong about the location a parent calls. Even at one location, an office may accept a plan but have stopped taking new patients. Studies of provider directories document persistent listing errors and discrepancies in intake status~\cite{persistence,intake}. We treat these as separate facts that can change between observations.
+
+Consider a search for a pediatric cardiologist. In the fictional Compass directory, Willow Falls ranks first for both Juniper plans. Meadow Landing ranks second for the PPO and Cedar Landing for the HMO. Asking for the plan can resolve a genuine uncertainty without helping the parent decide whom to call first. It becomes relevant as soon as the parent asks for a second option.
+
+We study two decisions. First, how should a search combine reports of different ages when it must recommend one office? Second, what is the value of learning the plan or the parent's preference between a shorter drive and an earlier appointment? The first experiment holds family information fixed. The second allows a question or abstention. A follow-up examines lists of up to three offices.
+
+\paragraph{Outcome.} A search succeeds if the selected location accepts the family's exact plan and is taking new patients on the simulated search date. Age and specialty have already been checked. The outcome says nothing about reimbursement for a particular service or whether the family can secure an appointment. All families, offices and reports are synthetic.
+
+\paragraph{Scope.} The experiments comprise 300,000 searches in the main study and 120,000 in the follow-up. Each draw uses a fresh pool of offices. The application uses a separate fixed directory of 108 offices so that parents can return to a saved result. The two settings share the ranking model. The application uses a comparison of ordered lists to decide when to ask about insurance.
+
+\clearpage
+\section{Model and experimental design}
+
+\subsection{Reports of changing status}
+For each office, let $X(t)$ indicate acceptance of a particular plan. A separate process describes intake. With transition rates $a$ from 0 to 1 and $b$ from 1 to 0, the probability $p$ obeys $\dot p=a(1-p)-bp$. Over a gap of $\Delta$ days, the prediction before the next observation is
+\begin{equation}
+ p^-=\pi+(p^+-\pi)\,2^{-\Delta/h},\qquad
+ \pi=\frac{a}{a+b},\qquad h=\frac{\log 2}{a+b}.
+\end{equation}
+Here $p^+$ is the previous posterior. Equation (1) has the same first-order response as an RC circuit, with time constant $1/(a+b)$. The half-life $h$ measures how long it takes the distance from the baseline $\pi$ to halve. For a report $y$ from source $s$, define $L_x=P(y\mid X=x,s)$. On receiving the report, the filter updates
+\begin{equation}
+ p^+_{\mathrm{new}}=\frac{p^- L_1}{p^- L_1+(1-p^-)L_0}.
+\end{equation}
+The filter processes reports in date order, counting a known republication once at its original date~\cite{copy}. It propagates the last posterior to the search date. With $\pi=0.55$ and office sensitivity and specificity of $0.96$, a single positive report raises the estimate to $0.967$. One half-life later it is $0.759$. We use 180 days for plan status and 45 for intake.
+
+\subsection{Ranking and questions}
+The model assumes conditional independence of plan and intake status given the reports. Their posterior product $q_i$ estimates eligibility at office $i$. For a drive of $d_i$ minutes and a wait of $t_i$ days, the assumed benefit $B_i$ and expected score $S_i$ are
+\begin{align}
+ B_i &=100-60\big[(1-w)\min(d_i/75,1)+w\min(t_i/90,1)\big],\\
+ S_i &=q_i B_i-60(1-q_i).
+\end{align}
+The weight $w$ is $0.2$ for a parent prioritizing distance and $0.8$ for one prioritizing wait. Abstention scores zero. The system averages scores over unknown family attributes. When it can abstain, it requires positive evidence for intake and each plausible plan. A negative office or insurer report within 30 days vetoes a plan. A negative office report within seven days vetoes intake.
+
+Let $V(k)$ be the best admissible expected score under information $k$. For a question $Q$ with response probability $r_Q$, the one-step value of information~\cite{evsi} is
+\begin{equation}
+ G(Q)=r_Q\left[\sum_y P(y\mid k,\mathrm{reply})\,V(k,y)-V(k)\right].
+\end{equation}
+The policy asks the question with largest gain only if it exceeds three points. An uncertain answer changes no belief but still incurs the cost. All utilities are assumptions.
+
+In the reference simulation the family record includes the plan with probability $0.40$ and the preference with probability $0.25$. The respective probabilities of answering a question are $0.78$ and $0.93$. The decision model assumes $0.80$ and $0.95$.
+
+\clearpage
+\section{Paired comparisons}
+
+The reference experiment drew 100,000 independent families, each with 12 offices. Every method saw the same reports for a given search. Only the evaluator observed the true status of each office. The generator used baseline probabilities $(0.63,0.44,0.60)$ for the two plans and intake, with half-lives $(240,165,36)$ days. The filter used a common baseline of $0.55$. We drew another 12,500 searches in each of 16 alternative settings.
+
+The protocol specified two primary comparisons, first-office eligibility against the freshest adjusted report and net utility against asking for every missing plan. For paired differences $D_j$ we report $\bar D\pm1.96\,s_D/\sqrt{n}$. These 95\% intervals capture Monte Carlo variation within the specified world. The other comparisons are exploratory.
+
+\begin{center}
+\tabletitle{Office ranking with known family information and one required choice}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Method & Eligible first (\%) & Forecast (\%) & Brier score\\
+\midrule
+Static Bayesian update & 68.544 & 87.26 & 0.1778\\
+Filter treating copies as independent & 70.048 & 79.99 & 0.1628\\
+Freshest report per fact, age adjusted & 70.145 & 72.73 & 0.1594\\
+Most informative single report & 71.041 & 73.44 & 0.1571\\
+Time-discounted log odds & 72.431 & 79.76 & 0.1564\\
+Sequential filter & 72.710 & 74.98 & 0.1543\\
+Sequential filter with $\pi=0.25$ & 73.508 & 53.69 & 0.1935\\
+\bottomrule
+\end{tabular*}
+\tabnote{Forecast is mean predicted eligibility at the selected office. The Brier score averages squared probability errors across all candidates. Smaller values indicate better probability estimates.}
+\end{center}
+\noindent The filter improved first-office eligibility by 2.565 percentage points over the freshest report (95\% interval 2.378 to 2.752). Its advantage over discounted odds was 0.279 points (0.154 to 0.404). The lower prior yielded more eligible first offices but underestimated their eligibility by nearly 20 points.
+
+\begin{center}
+\tabletitle{Questions and outcomes with incomplete family information}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Policy & Questions & Eligible & Ineligible & Net points\\
+\midrule
+Ask nothing & 0 & 62,906 & 26,840 & 33.541\\
+Maximize expected answer entropy & 89,937 & 64,495 & 26,643 & 32.672\\
+Ask whenever the plan is missing & 59,889 & 69,586 & 25,873 & 37.973\\
+Ask if the first choice changes & 44,858 & 69,586 & 25,873 & 38.423\\
+One-step value of information & 39,535 & 69,440 & 26,006 & 38.478\\
+Two-step optimization & 40,718 & 69,428 & 26,015 & 38.482\\
+\bottomrule
+\end{tabular*}
+\tabnote{Counts cover all 100,000 searches. The remainder after eligible and ineligible choices is abstention. Net points are mean realized utility after deducting the cost of questions.}
+\end{center}
+\noindent One-step optimization gained 0.506 points per search over asking for every missing plan (0.408 to 0.604). Against asking only when the first choice changed, its gain was 0.055 points ($-0.043$ to $0.152$). It saved 5,323 more questions at the cost of 146 eligible first choices.
+
+\clearpage
+\section{When the parent asks for a second choice}
+
+The equality in Table~2 has a simple explanation. Suppose the same office $j$ maximizes expected score under every plan $z$, allowing abstention as a common action. An office feasible without knowing the plan must be feasible under every plan. For each such alternative $i$ and plan weights $\lambda_z$,
+\begin{equation}
+ S_j(z)\geq S_i(z)\quad\text{for all }z
+ \quad\Longrightarrow\quad
+ \sum_z\lambda_z S_j(z)\geq\sum_z\lambda_z S_i(z).
+\end{equation}
+With consistent tie-breaking, the provisional choice is therefore $j$. After removing $j$, the same argument applies if the next choice also agrees. Agreement on $j$ alone places no restriction on the order of the remaining offices. It requires an exhaustive set of possible plans and a common ordering for ties. It does not account for the future value of a remembered answer.
+
+\subsection{Follow-up experiment}
+We drew six new samples of 20,000 searches. Each started with an unknown plan. In the shared condition, each office had probability $0.75$ of using the same plan status and evidence for all plans. Otherwise the generator drew separate plan records. Intake remained common to the office. Each policy returned up to three offices in descending order of positive expected score.
+
+\begin{center}
+\tabletitle{Effect of conditioning the question on the requested list length}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Asked (\%)} & \multicolumn{2}{c}{Any eligible office (\%)}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Records & Plans & First & List & First & List\\
+\midrule
+Separate & 2 & 75.330 & 98.030 & 82.410 & 83.295\\
+ & 4 & 97.245 & 99.985 & 74.180 & 74.405\\
+ & 8 & 99.925 & 99.990 & 68.420 & 68.425\\
+\addlinespace
+Shared & 2 & 26.930 & 56.390 & 87.665 & 88.100\\
+ & 4 & 43.485 & 74.135 & 86.885 & 87.375\\
+ & 8 & 50.545 & 79.145 & 86.675 & 87.235\\
+\bottomrule
+\end{tabular*}
+\tabnote{First asks when the top choice differs across possible plans. List asks when any requested position differs. The latter reproduced the ordered lists from always asking in all six settings, including searches in which the parent could not answer.}
+\end{center}
+
+\noindent With two separate plan records, checking the first choice alone changed 13.44\% of lists relative to always asking. The probability of at least one eligible office fell by 0.885 percentage points (95\% interval 0.735 to 1.035), or 177 fewer successful searches in 20,000. Every first choice remained unchanged.
+
+For this reason Compass compares the first position on the initial search and repeats the comparison for the full list when a parent requests alternatives. It shows the parent where the choices diverge. The distinction has little practical effect with eight separate plans, where almost every search prompts a question under either rule.
+
+\clearpage
+\section{Sensitivity to errors in the directory}
+
+A more serious limitation arises when several reports share an error. Figure~1 compares the filter's mean probability at the first office with its observed eligibility when a choice is mandatory. In one scenario, a common upstream error made every feed report a positive answer for 22\% of office facts. The mean forecast exceeded observed eligibility by 21.1 percentage points.
+
+\begin{center}
+\begin{tikzpicture}[x=0.089cm,y=0.46cm,font=\small]
+\foreach \x in {20,30,40,50,60,70,80,90}{
+ \draw[black!17] (\x,-.45)--(\x,6.55);
+ \node[below] at (\x,-.48) {\footnotesize\x};
+}
+\foreach \label/\row/\actual/\pred in {
+Matched model/6/74.512/74.382,Reference/5/72.71/74.978,Hidden copies/4/69.072/80.100,Shared error/3/58.328/79.416,Rapid turnover/2/53.192/73.685,Overnight closure/1/47.552/75.108,Low access/0/25.944/57.681}{
+ \node[anchor=east] at (18,\row) {\label};
+ \draw[line width=.75pt,black!60] (\actual,\row)--(\pred,\row);
+ \draw[fill=white,thick] (\pred,\row) circle (2.85pt);
+ \fill (\actual,\row) circle (1.95pt);
+ \node[anchor=east] at (108,\row) {\pgfmathprintnumber[fixed,precision=1,fixed zerofill]{\actual}};
+ \node[anchor=east] at (132,\row) {\pgfmathprintnumber[fixed,precision=1,fixed zerofill]{\pred}};
+}
+\node[anchor=east] at (108,7.2) {\footnotesize Observed};
+\node[anchor=east] at (132,7.2) {\footnotesize Forecast};
+\node at (55,-1.9) {\footnotesize Eligibility at the selected office (\%)};
+\end{tikzpicture}
+\tabnote{\textsc{Figure 1.} Filled points show simulated outcomes and open points show forecasts. In the matched condition the generator uses the filter's parameters. The two points nearly coincide.}
+\end{center}
+
+\noindent Restricting recommendations to high scores also limits how many families receive a result. In the reference case a probability cutoff of $0.90$ yielded 91.35\% eligibility among recommendations, but only 12.40\% of searches received one. An independent check of the first office with assumed sensitivity and specificity of $0.90$ raised overall eligibility from 71.36\% to 80.19\% in a separate experiment. A check that repeated the directory changed nothing. The experiment assumed an immediate reply at no cost.
+
+\paragraph{Limits and replication.} The generator and filter share a two-state model. The study cannot establish error rates in a real directory, the effort a question costs a parent, or the quality of language parsing. An independent audit could check plan acceptance and intake at the same locations, then measure how often parents reach an appropriate office. The \href{https://github.com/ec1dev/florence-compass/tree/main/lab}{Compass study repository} contains the protocol, seeds and tables. To regenerate the comparisons from the repository root, run
+\begin{center}\small\texttt{python lab/replay.py --out .replay}\end{center}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1.5pt}
+\bibitem{persistence} S. F. Haeder and J. M. Zhu (2024). \doi{10.1093/haschl/qxae079}{Inaccuracies in provider directories persist for long periods of time.} \emph{Health Affairs Scholar}, 2(6), qxae079.
+\bibitem{intake} S. F. Haeder and W. Y. Xu (2025). \doi{10.1093/haschl/qxaf082}{Inaccuracies related to accepting new patient flags in Affordable Care Act plans' provider directories.} \emph{Health Affairs Scholar}, 3(5), qxaf082.
+\bibitem{copy} X. L. Dong, L. Berti-\'Equille and D. Srivastava (2009). \paperlink{https://www.vldb.org/pvldb/vol2/vldb09-pvldb47.pdf}{Integrating conflicting data: The role of source dependence.} \emph{Proceedings of the VLDB Endowment}, 2(1), 550--561.
+\bibitem{evsi} A. Heath et al. (2022). \paperlink{https://pmc.ncbi.nlm.nih.gov/articles/PMC8793320/}{Simulating study data to support expected value of sample information calculations: A tutorial.} \emph{Medical Decision Making}, 42(2), 143--155.
+\end{thebibliography}
+\endgroup
+\end{document}
