@@ -26,7 +26,7 @@ const screens = (() => {
     card: "M5 5h14q3 0 3 3v8q0 3-3 3H5q-3 0-3-3V8q0-3 3-3ZM2 10h20M6 15h4",
     copy: "M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM15 5q0-2-2-2H5Q3 3 3 5v8q0 2 2 2",
   };
-  const icon = key => `<svg class="icon ${key}" viewBox="0 0 24 24" aria-hidden="true">
+  const icon = key => `<svg class="icon icon-${key}" viewBox="0 0 24 24" aria-hidden="true">
     <path d="${paths[key]}"/></svg>`;
   const escape = value => String(value).replace(/[&<>"']/g, ch =>
     ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -118,7 +118,7 @@ const screens = (() => {
       </dl>
       <div class="facts">
         <p>${icon("card")}${escape(planText)}</p>
-        <p>${icon("clock")}${intake.status==="Listed"?"New patients listed":`New patients · ${escape(intake.status)}`}
+        <p>${icon("clock")}${intake.status==="Listed"?"Taking new patients":`New patients · ${escape(intake.status)}`}
           ${latest?`<span class="dated"> · <time datetime="${escape(latest.date)}">${displayDate(latest.date)}</time></span>`:""}
         </p>
       </div>`;
@@ -209,10 +209,9 @@ const screens = (() => {
     }
     if(s.stage==="plan"){
       body=`<div class="plan-view">
-        <p class="kicker">${escape(specialty[q.specialty])} · Sam, 7</p>
+        <p class="kicker">${[specialty[q.specialty],"Sam, 7",...limits(q)].map(escape).join(" · ")}</p>
         ${heading(s.message)}
         <p class="reason">${escape(s.reason)}</p>
-        ${limits(q).length?`<p class="context">${limits(q).map(escape).join(" · ")}</p>`:""}
         ${planOptions(q,s.plan_preview)}
       </div>`;
     }
