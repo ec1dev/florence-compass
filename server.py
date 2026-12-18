@@ -254,7 +254,3 @@ app.mount("/assets",StaticFiles(directory=HERE/"assets"),name="assets")
 def index(): return FileResponse(HERE/"assets"/"index.html")
 @app.get("/eval",include_in_schema=False)
 def evaluation(): return FileResponse(HERE/"assets"/"eval.html")
-
-@app.api_route("/demo",methods=["GET","HEAD"],include_in_schema=False)
-def demo():
-    return FileResponse(HERE/"preview"/"compass.mp4",media_type="video/mp4")
