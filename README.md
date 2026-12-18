@@ -1,10 +1,12 @@
 # <img src="assets/mark.svg" width="30" height="30" alt=""> Florence Compass
 
-**Which pediatric office should I call in the morning?** Compass takes a parent’s request, compares nearby specialists and saves a first choice with dated sources and questions for the call.
+**Which pediatric office should I call in the morning?** Compass compares nearby specialists, shows parents the dated reports behind each choice and gives them questions to ask on the call.
 
-[Run locally](#run-locally) · [Design and architecture](BUILD.md) · [Study](lab/README.md) · [Tests](tests/README.md)
+**Before the offices open** · 65 seconds · Unmute for narration
 
 https://github.com/user-attachments/assets/c3af0005-ed59-47b0-a784-060a032895cb
+
+[Run locally](#run-locally) · [Design and architecture](BUILD.md) · [Study](lab/README.md) · [Tests](tests/README.md)
 
 ## A question worth skipping
 

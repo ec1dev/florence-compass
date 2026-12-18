@@ -2,7 +2,7 @@
 
 [Florence Compass](README.md) · Mobile web · Finding care · Specialist matching
 
-The most expensive mistake for Dana is a wasted call. A close second is having to dig out an insurance card before she knows whether it will help. I wanted Compass to explain its first choice, show what could change it and let Dana leave and come back.
+I designed for the gap between bedtime and the next morning, when Dana can finally call an office. At night she can compare specialists and save one. In the morning she can reopen it, check the dates on reports about new patients and copy the questions for her call.
 
 ## What Dana sees
 
@@ -37,7 +37,9 @@ flowchart TD
     J --> G
 ```
 
-A search records the original words, interpreted constraints and source of the plan. A saved office points back to dated reports. Reopening it checks the current plan again. A revision number protects against stale tabs and a command key makes retries safe. The [study](lab/README.md) uses the same ranking math and separate simulated data.
+When the plan is missing, Compass ranks offices under each possible plan. It compares as many positions as Dana requested and shows the first difference. Checking only the top spot missed useful backups in the [study](lab/README.md).
+
+Each search records the original words, interpreted constraints and source of the plan. Reopening a saved office checks it against the current plan. A revision number protects against stale tabs and a command key makes retries safe.
 
 ## How I built it
 
