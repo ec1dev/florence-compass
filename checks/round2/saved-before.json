@@ -1,0 +1,14 @@
+{
+  "transitions": 37,
+  "lost_support": 19,
+  "missed_explicit_warnings": 1,
+  "false_alarms": 0,
+  "examples": [
+    [
+      "Cedar Bay Pediatrics",
+      "ppo",
+      "hmo",
+      "Reports disagree"
+    ]
+  ]
+}

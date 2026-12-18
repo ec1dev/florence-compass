@@ -1,0 +1,35 @@
+{
+  "n": 40,
+  "expected_complete": 19,
+  "completed": 17,
+  "exact": 38,
+  "wrong_complete": 0,
+  "errors": [
+    {
+      "text": "looking 4 a heart specialist",
+      "gold": [
+        "cardio",
+        null,
+        null,
+        null,
+        null
+      ],
+      "got": [
+        "revise"
+      ]
+    },
+    {
+      "text": "Julie's the one on PPO, not Sam. cardiology",
+      "gold": [
+        "cardio",
+        null,
+        null,
+        null,
+        null
+      ],
+      "got": [
+        "revise"
+      ]
+    }
+  ]
+}

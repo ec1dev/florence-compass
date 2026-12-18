@@ -1,0 +1,57 @@
+{
+  "n": 32,
+  "expected_complete": 16,
+  "completed": 13,
+  "exact": 28,
+  "wrong_complete": 0,
+  "errors": [
+    {
+      "text": "ok can we do peds neuro? ideally like 30 minutes away",
+      "gold": [
+        "neuro",
+        30,
+        null,
+        null,
+        null
+      ],
+      "got": [
+        "revise"
+      ]
+    },
+    {
+      "text": "a place for neurology preferably close",
+      "gold": [
+        "neuro",
+        null,
+        null,
+        null,
+        "drive"
+      ],
+      "got": [
+        "revise"
+      ]
+    },
+    {
+      "text": "i'm hoping for a neurology visit in 12 days or less",
+      "gold": [
+        "neuro",
+        null,
+        12,
+        null,
+        null
+      ],
+      "got": [
+        "revise"
+      ]
+    },
+    {
+      "text": "heart doctor and an allergist pretty please",
+      "gold": [
+        "clarify"
+      ],
+      "got": [
+        "revise"
+      ]
+    }
+  ]
+}

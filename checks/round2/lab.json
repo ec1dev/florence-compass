@@ -1,0 +1,7 @@
+{
+  "scenarios": 8,
+  "paired_intervals_checked": 24,
+  "repeatable": true,
+  "isolated": true,
+  "invalid_requests_rejected": 5
+}

@@ -1,0 +1,62 @@
+{
+  "requests": 13,
+  "failures": [
+    "unicode",
+    "control",
+    "empty",
+    "not finite",
+    "duplicate",
+    "deep"
+  ],
+  "results": {
+    "parse": {
+      "status": 422,
+      "revision": 0
+    },
+    "unicode": {
+      "error": "ReadError"
+    },
+    "control": {
+      "status": 200,
+      "revision": 1
+    },
+    "empty": {
+      "status": 200,
+      "revision": 1
+    },
+    "object": {
+      "status": 422,
+      "revision": 0
+    },
+    "decimal": {
+      "status": 422,
+      "revision": 0
+    },
+    "not finite": {
+      "error": "ReadError"
+    },
+    "duplicate": {
+      "status": 200,
+      "revision": 1
+    },
+    "too long": {
+      "status": 413,
+      "revision": 0
+    },
+    "invalid utf8": {
+      "status": 400,
+      "revision": 0
+    },
+    "binary": {
+      "status": 422,
+      "revision": 0
+    },
+    "deep": {
+      "error": "ReadError"
+    },
+    "reserved": {
+      "status": 422,
+      "revision": 0
+    }
+  }
+}

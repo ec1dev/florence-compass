@@ -1,0 +1,29 @@
+{
+  "seed": "101854832446888689039743970070862912544",
+  "steps": 600,
+  "sessions": 3,
+  "writes": 416,
+  "cards": 331,
+  "replays": 83,
+  "invalid": 48,
+  "stale": 53,
+  "stages": {
+    "specialty": 34,
+    "home": 48,
+    "plan": 42,
+    "revise": 69,
+    "results": 214,
+    "empty": 9
+  },
+  "actions": {
+    "home": 48,
+    "more": 23,
+    "plan": 54,
+    "save": 31,
+    "unsave": 30,
+    "use_known": 10,
+    "specialty": 16,
+    "forget": 16,
+    "priority": 25
+  }
+}

@@ -1,0 +1,354 @@
+{
+  "n": 40,
+  "expected_complete": 19,
+  "completed": 29,
+  "exact": 15,
+  "wrong_complete": 20,
+  "errors": [
+    {
+      "text": "our kid needs an allergist, I can go as far as an hour and a half",
+      "gold": [
+        "allergy",
+        90,
+        null,
+        null,
+        null
+      ],
+      "got": [
+        "revise"
+      ]
+    },
+    {
+      "text": "looking 4 a heart specialist",
+      "gold": [
+        "cardio",
+        null,
+        null,
+        null,
+        null
+      ],
+      "got": [
+        "revise"
+      ]
+    },
+    {
+      "text": "find an allergist, first opening please",
+      "gold": [
+        "allergy",
+        null,
+        null,
+        null,
+        "wait"
+      ],
+      "got": [
+        "allergy",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "text": "pediatric neurolgist by us, juniper P.P.O.",
+      "gold": [
+        "neuro",
+        null,
+        null,
+        "ppo",
+        "drive"
+      ],
+      "got": [
+        "neuro",
+        null,
+        null,
+        "ppo",
+        null
+      ]
+    },
+    {
+      "text": "i meant allergy, please skip the cardiologist",
+      "gold": [
+        "allergy",
+        null,
+        null,
+        null,
+        null
+      ],
+      "got": [
+        "clarify"
+      ]
+    },
+    {
+      "text": "don't show me allergy or cardiology. neuro instead",
+      "gold": [
+        "neuro",
+        null,
+        null,
+        null,
+        null
+      ],
+      "got": [
+        "clarify"
+      ]
+    },
+    {
+      "text": "a neurologist but not one that takes an HMO",
+      "gold": [
+        "revise"
+      ],
+      "got": [
+        "neuro",
+        null,
+        null,
+        "hmo",
+        null
+      ]
+    },
+    {
+      "text": "our old paperwork says PPO, we need neuro",
+      "gold": [
+        "neuro",
+        null,
+        null,
+        null,
+        null
+      ],
+      "got": [
+        "neuro",
+        null,
+        null,
+        "ppo",
+        null
+      ]
+    },
+    {
+      "text": "allergy. the HMO was declined",
+      "gold": [
+        "allergy",
+        null,
+        null,
+        null,
+        null
+      ],
+      "got": [
+        "allergy",
+        null,
+        null,
+        "hmo",
+        null
+      ]
+    },
+    {
+      "text": "Julie's the one on PPO, not Sam. cardiology",
+      "gold": [
+        "cardio",
+        null,
+        null,
+        null,
+        null
+      ],
+      "got": [
+        "revise"
+      ]
+    },
+    {
+      "text": "Juniper HMO? can't recall. allergy",
+      "gold": [
+        "allergy",
+        null,
+        null,
+        null,
+        null
+      ],
+      "got": [
+        "allergy",
+        null,
+        null,
+        "hmo",
+        null
+      ]
+    },
+    {
+      "text": "need a neuro who takes a Cedarwood PPO",
+      "gold": [
+        "revise"
+      ],
+      "got": [
+        "neuro",
+        null,
+        null,
+        "ppo",
+        null
+      ]
+    },
+    {
+      "text": "does the neurologist accept Lemonleaf Gold?",
+      "gold": [
+        "revise"
+      ],
+      "got": [
+        "neuro",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "text": "who takes my union insurance for neurology?",
+      "gold": [
+        "revise"
+      ],
+      "got": [
+        "neuro",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "text": "allergist with a lift, stroller won't manage stairs",
+      "gold": [
+        "revise"
+      ],
+      "got": [
+        "allergy",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "text": "cardio anywhere near grandma's house",
+      "gold": [
+        "revise"
+      ],
+      "got": [
+        "cardio",
+        null,
+        null,
+        null,
+        "drive"
+      ]
+    },
+    {
+      "text": "neurologist that does home visits only",
+      "gold": [
+        "revise"
+      ],
+      "got": [
+        "neuro",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "text": "need an allergist whose team can sign",
+      "gold": [
+        "revise"
+      ],
+      "got": [
+        "allergy",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "text": "we can only travel by ferry. cardiology?",
+      "gold": [
+        "revise"
+      ],
+      "got": [
+        "cardio",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "text": "peds neuro before the end of the year",
+      "gold": [
+        "revise"
+      ],
+      "got": [
+        "neuro",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "text": "find neuro and arrange the rides",
+      "gold": [
+        "revise"
+      ],
+      "got": [
+        "neuro",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "text": "Sam needs an urgent refill, please page his neurologist",
+      "gold": [
+        "revise"
+      ],
+      "got": [
+        "neuro",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "text": "physio plus allergy; can you look at both?",
+      "gold": [
+        "revise"
+      ],
+      "got": [
+        "allergy",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "text": "check pediatric neuro for my youngest instead",
+      "gold": [
+        "revise"
+      ],
+      "got": [
+        "neuro",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "text": "allergy. give me a diagnosis and nearby options",
+      "gold": [
+        "revise"
+      ],
+      "got": [
+        "allergy",
+        null,
+        null,
+        null,
+        "drive"
+      ]
+    }
+  ]
+}

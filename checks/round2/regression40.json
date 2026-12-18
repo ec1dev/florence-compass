@@ -1,0 +1,44 @@
+{
+  "name": "additional phrasing",
+  "n": 40,
+  "exact": 38,
+  "baseline_exact": 10,
+  "erroneous_matches": 0,
+  "hint_errors": 0,
+  "examples": [
+    {
+      "text": "peds neuro plus a pediatric dentist",
+      "expected": [
+        "match",
+        "neuro",
+        null,
+        null,
+        null
+      ],
+      "got": [
+        "revise",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "text": "allergy doctors OK but I'm looking for a neurologist",
+      "expected": [
+        "match",
+        "neuro",
+        null,
+        null,
+        null
+      ],
+      "got": [
+        "clarify",
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}
