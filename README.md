@@ -1,10 +1,37 @@
 # <img src="assets/mark.svg" width="30" height="30" alt=""> Florence Compass
 
-**Which pediatric office should I check first?** Compass helps Dana find care for Sam, age seven, on a phone. It compares dated reports about insurance and new patients, shows the tradeoff between travel and wait time, and remembers the offices she saves. Every person, plan, office and report is fictional. No one is contacted.
+**Find the first pediatric office to call.** Describe what your child needs. Compass compares insurance reports, drive times and estimated waits, then gives you an office to check and questions to ask.
+
+[30-second demo](preview/compass.mp4?raw=true) · [Screens and transcript](preview/README.md) · [Run locally](#run-locally) · [Design and architecture](BUILD.md) · [Research paper](lab/Compass-research.pdf)
+
+<a href="preview/compass.mp4?raw=true"><picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="preview/first-call.webp">
+  <img src="preview/first-call.png" width="100%" alt="Play the 30-second demo. Dana asks for a heart doctor for Sam. Willow Falls comes first on either plan, with a 23-minute drive and an estimated 11-day wait.">
+</picture></a>
+
+## Why wait to ask about insurance?
+
+Dana doesn't have her insurance card handy. Both Juniper plans put **Willow Falls** first, so she can get a useful answer now. When she wants a backup, the answer changes. Compass shows her the two possible offices before asking her to choose a plan.
+
+<p align="center">
+  <a href="preview/office.png"><img src="preview/office.png" width="31%" alt="First choice for Sam. Willow Falls comes first out of 29 offices."></a>
+  <a href="preview/plans.png"><img src="preview/plans.png" width="31%" alt="Juniper PPO puts Meadow Landing next. Juniper HMO puts Cedar Landing next."></a>
+  <a href="preview/saved.png"><img src="preview/saved.png" width="31%" alt="Saved office at night, with questions Dana can copy before she calls."></a>
+</p>
+
+## What the experiments changed
+
+[A time-aware Bayesian filter](lab/MATH.md) weighs each dated report by source and lets older evidence fade toward a baseline. It tracks insurance and intake separately. The app can withhold a recommendation when the evidence is weak.
+
+**15,031 fewer questions in 100,000 simulated searches.** Asking whenever the plan was missing took 59,889 questions. Asking when it changed the first choice took 44,858. Both rules put an eligible office first in the same 69,586 searches. In the simulation, eligible means accepting the exact plan and new patients.
+
+The shortcut broke down for backups. In a separate 20,000-search experiment, checking only the first office lowered the share of lists with any eligible office from 83.295% to 82.410%. **Compass now checks every requested position.** That brought the rate back to 83.295% in that experiment.
+
+[Reproduce the study](lab/README.md) · [Inspect the math](lab/MATH.md) · [Run the tests](tests/README.md) · [Browser checks](https://github.com/ec1dev/florence-compass/actions/workflows/review.yml)
 
 ## Run locally
 
-Use Python 3.12. No API keys, build step or external services are needed.
+Use Python 3.12. No API keys or frontend build are needed. This mobile web app uses **108 fictional offices**, two fictional plans and one sample child. Use made-up details only. Nothing is sent to an office.
 
 ```sh
 python3 -m venv .venv
@@ -13,51 +40,8 @@ python -m pip install -r requirements.txt
 python -m uvicorn server:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-Open [Compass](http://127.0.0.1:8000/) in a fresh browser session. On Windows, activate the environment with `.venv\Scripts\Activate.ps1`. Use made-up details only.
+On Windows, activate with `.venv\Scripts\Activate.ps1`. Open [Compass](http://127.0.0.1:8000/) in a fresh browser session. You can also [play the film locally](http://127.0.0.1:8000/demo) or [run a paired simulation](http://127.0.0.1:8000/eval).
 
-1. Tap **A heart doctor who can see Sam soon**. Both Juniper plans give the same first choice. Open **Why this office?** and **Where this came from**.
-2. Tap **See backup options**. Now the order depends on the plan. Choose **I’m not sure** to keep only offices with evidence for both. Save one and reload.
-3. Try **neuro within 25 minutes or a cardiologist in 2 weeks**. Choose a specialty and check which limit carries over.
-
-## When is a question worth asking?
-
-```mermaid
-flowchart TD
-  A[Describe care] --> B{Clear request for Sam?}
-  B -->|No| C[Edit or choose a specialty]
-  C --> B
-  B -->|Yes| D{Would the plan change this list?}
-  D -->|Yes| E[Choose a plan or skip]
-  D -->|No| F[Check evidence]
-  E --> F
-  F -->|Too little| G[Explain the gap]
-  F -->|Enough| H[Inspect and save]
-  H -->|Show backups| D
-```
-
-In 100,000 simulated searches, asking about a missing plan only when the first choice changed saved **15.03 questions per 100 searches** with the same first-choice outcomes as always asking when missing. A separate experiment showed that this shortcut could hurt backup lists. Compass checks again when Dana expands the list. [See the paired comparisons and limitations.](lab/README.md)
-
-## How it works
-
-```mermaid
-flowchart TD
-  A[Mobile web] --> B[FastAPI]
-  B <--> C[(SQLite state and events)]
-  B --> D[English parser]
-  D --> E[Scope and evidence checks]
-  F[108 fictional offices] --> E
-  E --> G[Time-aware filter and ranking]
-  H[Evaluation lab] --> I[Seeded simulator]
-  I --> G
-```
-
-I started with the cost of a wasted call, modeled how listings go stale, and compared policies on identical random draws. I built the mobile flow around the result, then used AI assistance to implement it, generate adversarial cases and replay failures through the API and browser. The [evaluation lab](http://127.0.0.1:8000/eval) runs separately from family searches.
-
-## What can go wrong
-
-- **Language** — The English parser sometimes asks for an unnecessary edit and can miss new wording. Test unfamiliar phrasing with independent reviewers, especially negations and access needs.
-- **Evidence** — Three specialties and two plans are modeled. Shared source errors can make a bad lead look convincing. A live version needs exact network IDs and independent confirmation.
-- **Memory** — A seven-day browser cookie points to local SQLite history. Clearing a plan stops reuse and leaves the event log intact. Real use needs family accounts, deletion controls and retention limits.
-- **Accessibility** — Narrow layouts and enlarged text have automated checks. Test VoiceOver, the on-screen keyboard and one-handed reach on a physical phone next.
-
-[Tests and API](tests/README.md) · [Reproduce the experiments](lab/README.md) · [Research paper](lab/Compass-research.pdf) · [Browser runs](https://github.com/ec1dev/florence-compass/actions/workflows/review.yml)
+1. Tap **A heart doctor who can see Sam soon**. Open **Why this office?**, then **See backup options**. Pick **Juniper PPO**.
+2. Save Willow Falls and reload. Under **Saved**, open **Where this came from** and **What to ask**. Copy the questions. Sam's name stays out of the text.
+3. Try `neuro within 25 minutes or a cardiologist in 2 weeks`. Pick one specialty and see which limit survives. [More ways to break it](tests/README.md#try-to-break-it-by-hand).
