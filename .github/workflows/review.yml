@@ -1,11 +1,6 @@
 name: Review Compass
 on:
   workflow_dispatch:
-    inputs:
-      gallery:
-        description: "Refresh the seven README screenshots on private main"
-        type: boolean
-        default: false
 permissions:
   contents: read
 jobs:
@@ -29,28 +24,3 @@ jobs:
       - run: python tests/browser.py chromium
       - run: python tests/browser.py webkit
       - run: python tests/tour.py
-
-  gallery:
-    if: inputs.gallery && github.actor == github.repository_owner && github.ref == 'refs/heads/main' && github.event.repository.private
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -r requirements-dev.txt playwright
-      - run: python -m playwright install --with-deps chromium
-      - run: python tests/tour.py preview
-      - name: Update the seven synthetic screenshots for this revision
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git add -- preview/{search,office,plans,backups,saved,evidence,study}.png
-          if git diff --cached --quiet; then exit 0; fi
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Capture the specialist search, insurance decision and matching study"
-          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/main
