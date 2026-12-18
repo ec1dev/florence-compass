@@ -1,9 +1,0 @@
-{
-  "seed": "227790888024831774148235719287374873368",
-  "n": 4000,
-  "expected_complete": 3000,
-  "completed": 3000,
-  "exact": 4000,
-  "wrong_complete": 0,
-  "errors": []
-}
