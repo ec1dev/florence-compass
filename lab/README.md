@@ -13,7 +13,7 @@ python lab/replay.py
 python lab/replay.py --out .replay
 ```
 
-The first command verifies seven source hashes and runs 19 numerical and storage tests. The second also regenerates all three tables and checks every field in order, allowing absolute or relative floating-point differences up to `1e-12`. It also compares the two first-office eligibility outcomes search by search and prints the question counts used in the [film](../preview/README.md). Choose a new output directory for each run. No network or app server is needed.
+The first command verifies seven source hashes and runs 19 numerical and storage tests. The second also regenerates all three tables and checks every field in order, allowing absolute or relative floating-point differences up to `1e-12`. It also compares the two first-office eligibility outcomes search by search and prints how often each rule asks about insurance. Choose a new output directory for each run. No network or app server is needed.
 
 - The [main manifest](manifest.json) records the OS-generated seed, versions and source hashes. The [backup study](slate-seed.json) has its own seed and hash. NumPy expands these seeds into pseudorandom draws. The original draws can be replayed without depending on a language model for numbers.
 - The app and study import the same [filter](../engine.py). Replay assembles the original study layout in a temporary directory, keeping one copy of the kernel. Raw per-trial arrays are regenerated under `.replay/main/trials.npz`.
