@@ -63,7 +63,7 @@ async function boot(storage=tabStorage){
 }
 let ui=await boot();
 ui.capture("home");
-assert.match(ui.get("content").innerHTML,/What kind of care/);
+assert.match(ui.get("content").innerHTML,/Find a specialist for Sam/);
 assert.ok(ui.probe().scope);
 await ui.search("neurlogist nearby pls");
 ui.capture("plan");

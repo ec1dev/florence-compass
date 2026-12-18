@@ -10,6 +10,7 @@ def run():
     today=datetime.date.fromisoformat(app.SNAP['as_of'])
     assert make_catalog(int(app.SNAP['seed']))==app.SNAP
     count=leads=empty=unknown=prompts=0
+    positions=set()
     for spec,drive,wait,pri,plan,expand in itertools.product(
             app.SPECIAL,[None,1,10,20,30,45,60,90],[None,1,7,14,28,60,90],
             [None,'drive','wait'],[None,'ppo','hmo'],[True,False]):
@@ -26,6 +27,14 @@ def run():
             if not ask: assert branches[0]==ranked
             else:
                 prompts+=1
+                preview = app.decision(q)[4]["plan_preview"]
+                pos = preview["position"] - 1
+                positions.add(pos + 1)
+                assert branches[0][:pos] == branches[1][:pos]
+                assert preview["ppo"] != preview["hmo"]
+                for key, ids in zip(("ppo", "hmo"), branches, strict=True):
+                    expected = app.SITES[ids[pos]]["name"] if pos < len(ids) else None
+                    assert preview[key] == expected
                 ranked,asked,_=app.rank({**q,'skipped':True})
                 assert not asked
             unknown+=1
@@ -50,6 +59,7 @@ def run():
                 assert not any(not r['yes'] and r['source']<(2 if f!=2 else 1)
                              and (today-datetime.date.fromisoformat(r['observed'])).days<=(30 if f!=2 else 7)
                              for r in items)
-    return dict(combinations=count,checked_cards=leads,abstained=empty,unknown=unknown,
+    assert positions == {1, 2, 3}, positions
+    return dict(preview_positions=sorted(positions),combinations=count,checked_cards=leads,abstained=empty,unknown=unknown,
                 questions=prompts,violations=0,snapshot_reproduced=True)
 if __name__=='__main__':print(json.dumps(run(),indent=2))

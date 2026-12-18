@@ -1,7 +1,7 @@
 """Device-size browser checks. Requires the matching Playwright browser download."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import json,os,sys
+import json, os, re, sys
 from playwright.sync_api import sync_playwright,expect
 from system import service
 
@@ -40,7 +40,7 @@ def run(url,engine):
         def enter(text):
             page.locator('textarea').fill(text)
             click("Find care")
-        title('What kind of care does Sam need?')
+        title('Find a specialist for Sam')
         layout('start')
         page.locator('textarea').fill("neurlogist nearby pls")
         page.get_by_role('button', name='Allergist within 30 minutes').first.click()
@@ -55,12 +55,21 @@ def run(url,engine):
         expect(page.locator('h1')).to_be_focused()
         layout('plan')
         click("Juniper PPO")
-        title("A place to start")
+        title("Coral Point Pediatrics")
         layout("result")
         page.locator('summary').filter(has_text='Why this office?').first.click()
         page.locator('summary').filter(has_text='Where this came from').first.click()
         expect(page.locator('article time').first).to_be_visible()
         layout('sources')
+        page.locator('summary').filter(has_text='What to ask').first.click()
+        expect(page.locator('.script')).to_contain_text('Juniper PPO')
+        expect(page.locator('.script')).not_to_contain_text('Sam')
+        click("Copy questions")
+        expect(page.locator('.call [role=status]')).to_contain_text(
+            re.compile('Copied to clipboard|Select the questions'))
+        page.emulate_media(color_scheme="dark", reduced_motion="reduce")
+        layout('night')
+        page.emulate_media(color_scheme="light", reduced_motion="no-preference")
         # Allow the commit then discard the response.
         def lost(route):
             assert route.fetch().status==200
@@ -93,23 +102,23 @@ def run(url,engine):
         layout('320-dialog-200')
         click('Close saved offices')
         click("← New search")
-        title("What kind of care does Sam need?")
+        title("Find a specialist for Sam")
         layout("320-home-200")
         page.set_viewport_size({'width':1100,'height':860})
         page.reload()
-        title("What kind of care does Sam need?")
+        title("Find a specialist for Sam")
         layout('desktop')
         enter('nearby neuro, I’m exhausted')
         title('Let’s adjust the search')
         click('Use only these details')
         expect(page.locator('#content')).to_contain_text('Left out with your approval')
         click("← New search")
-        title("What kind of care does Sam need?")
+        title("Find a specialist for Sam")
         enter('<b id="oops">hello</b> cardiology')
         title("Let’s adjust the search")
         assert page.locator('#oops').count()==0
         click("← New search")
-        title("What kind of care does Sam need?")
+        title("Find a specialist for Sam")
         assert page.locator('#oops').count()==0
         page.set_viewport_size({'width':390,'height':844})
         enter('allergist for my second child')
@@ -126,9 +135,9 @@ def run(url,engine):
         enter('neuro')
         title('Which Juniper plan does Sam have?')
         click('Juniper PPO')
-        title('A place to start')
+        title('Elm Hill Pediatrics')
         click("← New search")
-        title("What kind of care does Sam need?")
+        title("Find a specialist for Sam")
         enter("cardiologist? we just switched to First Care")
         title("Let’s adjust the search")
         expect(page.locator('#content')).to_contain_text('paused')
@@ -138,11 +147,11 @@ def run(url,engine):
         enter("neuro")
         title("Which Juniper plan does Sam have?")
         click("Juniper PPO")
-        title("A place to start")
+        title("Coral Point Pediatrics")
         request = "neuro within 25 minutes or a cardiologist in 2 weeks"
         for key, keep, omit in [('neuro','25 min drive','14 days'),('cardio','14 days','25 min drive')]:
             click("← New search")
-            title("What kind of care does Sam need?")
+            title("Find a specialist for Sam")
             enter(request)
             title('Which type of care should I look for first?')
             branch = page.locator(f'button.branch[data-value={key}]')
@@ -153,9 +162,19 @@ def run(url,engine):
                 page.reload()
                 expect(branch).to_be_visible()
             branch.click()
-            title('A place to start')
+            expect(page.locator('article.lead h1')).to_be_visible()
             expect(page.locator('.recap')).to_contain_text(keep)
             expect(page.locator('.recap')).not_to_contain_text(omit)
+        trial = browser.new_page(viewport={'width':390,'height':852}, has_touch=True, is_mobile=True)
+        trial.goto(url)
+        trial.get_by_role("button", name="A heart doctor who can see Sam soon").click()
+        expect(trial.locator('h1')).to_have_text("Willow Falls Pediatrics")
+        trial.get_by_role("button", name="See backup options").click()
+        for plan, office in [('ppo','Meadow Landing'),('hmo','Cedar Landing')]:
+            expect(trial.locator(f'#preview-{plan}')).to_contain_text(office)
+        trial.get_by_role("button", name="Juniper PPO", exact=True).click()
+        expect(trial.locator('article').nth(1)).to_contain_text("Meadow Landing")
+        trial.close()
         page.set_viewport_size({'width':1100,'height':860})
         page.goto(url+"/eval")
         page.get_by_text("Eligible first leads").wait_for()
