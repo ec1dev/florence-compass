@@ -1,4 +1,4 @@
-"""Capture the README walkthrough against a new local database.
+"""Capture a specialist search and a paired study against a temporary database.
 
 Usage: python tests/tour.py [directory]. Only the fixed, fictional sample is used.
 """

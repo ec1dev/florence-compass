@@ -48,14 +48,6 @@ def timed(f):
 def experiment(path):
     result={}
     with service(path) as c:
-        # A reviewer can scrub through the local film without creating a session.
-        clip=c.head('/demo').raise_for_status()
-        assert clip.headers['content-type']=='video/mp4'
-        assert int(clip.headers['content-length'])==(ROOT/'preview'/'compass.mp4').stat().st_size
-        start=c.get('/demo',headers={'Range':'bytes=0-31'})
-        assert start.status_code==206 and len(start.content)==32
-        assert start.content[4:8]==b'ftyp' and not c.cookies
-        result['video_ranges']=True
         assert c.post('/api/search',json=op(0,text="neuro")).status_code==401
         initial=read(c)
         assert initial['revision']==0

@@ -19,7 +19,7 @@ python tests/browser.py webkit
 python tests/tour.py
 ```
 
-The tour creates [seven screenshots](../preview/README.md) under `captures/` in a fresh session. Set `CAPTURE=captures` for additional browser layout screenshots. Browser checks include 320 CSS pixels, 200% text, 44-pixel minimum button sizes, focus after clarification, draft recovery, a dropped reply after a successful save, and an outdated saved office. These checks cannot establish screen reader usability.
+The [browser walkthrough](tour.py) captures seven screens in a fresh session and writes them to `captures/`. Set `CAPTURE=captures` for additional browser layout screenshots. Browser checks include 320 CSS pixels, 200% text, 44-pixel minimum button sizes, focus after clarification, draft recovery, a dropped reply after a successful save, and an outdated saved office. These checks cannot establish screen reader usability.
 
 ## What passed and what it cost
 
