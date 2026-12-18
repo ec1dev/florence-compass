@@ -47,6 +47,7 @@ I compared identical requests with the last language review enabled and disabled
 | 13 malformed bodies | Six originally caused an error or invalid commit. All 13 now return a client error with no revision change. |
 | 3,024 combinations of plan, priority, limits, specialty and list size | 2,765 returned cards passed evidence checks. The grid included 1,422 searches with no lead. |
 | JavaScript against a real local server | 14 HTML states and 113 named buttons or summaries examined. Storage and DOM stand-ins simulated reload, double taps, lost replies and stale tabs. |
+| [Chromium and WebKit on GitHub Actions](https://github.com/ec1dev/florence-compass/actions/runs/50206311447) | Both engines passed ten layout checks each, including three views at 320 CSS pixels with 200% text. After the server saved an office, the browser lost the response. Retrying and reloading left one saved office in each run. |
 | Eight lab scenarios | Checked 24 paired intervals against a second calculation from the same trial outcomes. Lab calls left family state unchanged. |
 
 ### Contention
@@ -64,6 +65,6 @@ The selected single-worker design trades median latency for fewer timeouts and s
 
 ## What remains unchecked
 
-The browser executables were unavailable and the download failed in the development environment. The Playwright suite for Chromium and WebKit is included but has not run. No physical-device or VoiceOver test, independent human evaluation, external model call, live directory or production deployment was performed. Session cookies are a local demo convenience. Use fictional inputs only.
+The browser tests ran on Linux with simulated mobile viewports. Physical-device testing, VoiceOver and a full keyboard walkthrough remain open. There was no independent human evaluation, external model call, live directory or production deployment. Session cookies are a local demo convenience. Use fictional inputs only.
 
 The most informative next test would be a fresh reviewer narrating a fictional request while using the app one-handed. Record any dropped requirement, whether they can tell what Florence inferred, whether they can correct it, and whether they understand that coverage still needs confirmation.
