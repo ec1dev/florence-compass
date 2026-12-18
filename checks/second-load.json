@@ -1,0 +1,120 @@
+[
+  {
+    "variant": "long",
+    "n": 240,
+    "median_ms": 11.124,
+    "p95_ms": 230.85,
+    "maximum_ms": 471.873,
+    "http": {
+      "initial_200": 8,
+      "200": 235,
+      "503": 5
+    },
+    "success_per_second": 122.94
+  },
+  {
+    "variant": "short",
+    "n": 240,
+    "median_ms": 15.799,
+    "p95_ms": 139.103,
+    "maximum_ms": 502.049,
+    "http": {
+      "initial_200": 8,
+      "200": 238,
+      "503": 2
+    },
+    "success_per_second": 143.67
+  },
+  {
+    "variant": "queued",
+    "n": 240,
+    "median_ms": 44.717,
+    "p95_ms": 124.202,
+    "maximum_ms": 455.837,
+    "http": {
+      "initial_200": 8,
+      "200": 239,
+      "503": 1
+    },
+    "success_per_second": 131.02
+  },
+  {
+    "variant": "short",
+    "n": 240,
+    "median_ms": 21.739,
+    "p95_ms": 348.654,
+    "maximum_ms": 570.999,
+    "http": {
+      "initial_200": 8,
+      "200": 236,
+      "503": 4
+    },
+    "success_per_second": 101.8
+  },
+  {
+    "variant": "queued",
+    "n": 240,
+    "median_ms": 51.312,
+    "p95_ms": 141.111,
+    "maximum_ms": 241.072,
+    "http": {
+      "initial_200": 8,
+      "200": 240
+    },
+    "success_per_second": 117.32
+  },
+  {
+    "variant": "long",
+    "n": 240,
+    "median_ms": 19.976,
+    "p95_ms": 352.042,
+    "maximum_ms": 479.594,
+    "http": {
+      "initial_200": 7,
+      "200": 233,
+      "503": 7,
+      "initial_503": 1
+    },
+    "success_per_second": 98.4
+  },
+  {
+    "variant": "queued",
+    "n": 240,
+    "median_ms": 55.695,
+    "p95_ms": 151.982,
+    "maximum_ms": 364.333,
+    "http": {
+      "initial_200": 8,
+      "200": 240
+    },
+    "success_per_second": 107.37
+  },
+  {
+    "variant": "long",
+    "n": 240,
+    "median_ms": 24.096,
+    "p95_ms": 459.588,
+    "maximum_ms": 534.427,
+    "http": {
+      "initial_200": 7,
+      "200": 226,
+      "503": 14,
+      "initial_503": 1
+    },
+    "success_per_second": 77.65
+  },
+  {
+    "variant": "short",
+    "n": 240,
+    "median_ms": 17.411,
+    "p95_ms": 119.791,
+    "maximum_ms": 533.453,
+    "http": {
+      "initial_503": 1,
+      "200": 236,
+      "initial_200": 7,
+      "503": 4
+    },
+    "success_per_second": 123.03
+  }
+]

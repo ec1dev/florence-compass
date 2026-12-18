@@ -1,0 +1,465 @@
+{
+  "seed": "0",
+  "hand": {
+    "name": "challenge",
+    "n": 80,
+    "exact": 79,
+    "baseline_exact": 16,
+    "erroneous_matches": 0,
+    "hint_errors": 0,
+    "examples": [
+      {
+        "text": "need neurologist wait time under 48 hours",
+        "expected": [
+          "match",
+          "neuro",
+          null,
+          1,
+          null
+        ],
+        "got": [
+          "revise",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  "random": {
+    "name": "permutations",
+    "n": 2000,
+    "exact": 1791,
+    "baseline_exact": 0,
+    "erroneous_matches": 0,
+    "hint_errors": 0,
+    "examples": [
+      {
+        "text": "pls find nero ... ppo ... 1 weeks ... within 10 min",
+        "expected": [
+          "match",
+          "neuro",
+          10,
+          7,
+          "ppo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          10,
+          7,
+          "ppo"
+        ]
+      },
+      {
+        "text": "need within 82 min hmo nero 6 weeks",
+        "expected": [
+          "match",
+          "neuro",
+          82,
+          42,
+          "hmo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          82,
+          42,
+          "hmo"
+        ]
+      },
+      {
+        "text": "need crdio, within 68 min, 8 weeks, hmo",
+        "expected": [
+          "match",
+          "cardio",
+          68,
+          56,
+          "hmo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          68,
+          56,
+          "hmo"
+        ]
+      },
+      {
+        "text": "pls find heartdoctor 7 weeks ppo within 81 min",
+        "expected": [
+          "match",
+          "cardio",
+          81,
+          49,
+          "ppo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          81,
+          49,
+          "ppo"
+        ]
+      },
+      {
+        "text": "need crdio within 70 min hmo 2 weeks",
+        "expected": [
+          "match",
+          "cardio",
+          70,
+          14,
+          "hmo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          70,
+          14,
+          "hmo"
+        ]
+      },
+      {
+        "text": " 6 weeks within 18 min ppo crdio",
+        "expected": [
+          "match",
+          "cardio",
+          18,
+          42,
+          "ppo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          18,
+          42,
+          "ppo"
+        ]
+      },
+      {
+        "text": "pls find within 49 min ... cario ... hmo ... 5 weeks",
+        "expected": [
+          "match",
+          "cardio",
+          49,
+          35,
+          "hmo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          49,
+          35,
+          "hmo"
+        ]
+      },
+      {
+        "text": " hmo, within 21 min, neuo, 1 weeks",
+        "expected": [
+          "match",
+          "neuro",
+          21,
+          7,
+          "hmo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          21,
+          7,
+          "hmo"
+        ]
+      },
+      {
+        "text": " heart dotor ... 5 weeks ... ppo ... within 33 min",
+        "expected": [
+          "match",
+          "cardio",
+          33,
+          35,
+          "ppo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          33,
+          35,
+          "ppo"
+        ]
+      },
+      {
+        "text": " crdio ... within 54 min ... ppo ... 5 weeks",
+        "expected": [
+          "match",
+          "cardio",
+          54,
+          35,
+          "ppo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          54,
+          35,
+          "ppo"
+        ]
+      },
+      {
+        "text": "pls find hmo 3 weeks within 23 min cadio",
+        "expected": [
+          "match",
+          "cardio",
+          23,
+          21,
+          "hmo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          23,
+          21,
+          "hmo"
+        ]
+      },
+      {
+        "text": "pls find nero within 84 min 6 weeks ppo",
+        "expected": [
+          "match",
+          "neuro",
+          84,
+          42,
+          "ppo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          84,
+          42,
+          "ppo"
+        ]
+      },
+      {
+        "text": " within 26 min crdio 6 weeks hmo",
+        "expected": [
+          "match",
+          "cardio",
+          26,
+          42,
+          "hmo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          26,
+          42,
+          "hmo"
+        ]
+      },
+      {
+        "text": "need ppo heart docor 5 weeks within 52 min",
+        "expected": [
+          "match",
+          "cardio",
+          52,
+          35,
+          "ppo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          52,
+          35,
+          "ppo"
+        ]
+      },
+      {
+        "text": "need hert doctor 2 weeks within 68 min hmo",
+        "expected": [
+          "match",
+          "cardio",
+          68,
+          14,
+          "hmo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          68,
+          14,
+          "hmo"
+        ]
+      },
+      {
+        "text": " hmo within 39 min 7 weeks crdio",
+        "expected": [
+          "match",
+          "cardio",
+          39,
+          49,
+          "hmo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          39,
+          49,
+          "hmo"
+        ]
+      },
+      {
+        "text": "pls find ppo within 44 min crdio 1 weeks",
+        "expected": [
+          "match",
+          "cardio",
+          44,
+          7,
+          "ppo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          44,
+          7,
+          "ppo"
+        ]
+      },
+      {
+        "text": " 3 weeks ... within 84 min ... ppo ... neuo",
+        "expected": [
+          "match",
+          "neuro",
+          84,
+          21,
+          "ppo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          84,
+          21,
+          "ppo"
+        ]
+      },
+      {
+        "text": " 3 weeks ... within 65 min ... hmo ... heart dotor",
+        "expected": [
+          "match",
+          "cardio",
+          65,
+          21,
+          "hmo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          65,
+          21,
+          "hmo"
+        ]
+      },
+      {
+        "text": "need ppo within 58 min neuo 8 weeks",
+        "expected": [
+          "match",
+          "neuro",
+          58,
+          56,
+          "ppo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          58,
+          56,
+          "ppo"
+        ]
+      },
+      {
+        "text": " neuo ppo within 42 min 7 weeks",
+        "expected": [
+          "match",
+          "neuro",
+          42,
+          49,
+          "ppo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          42,
+          49,
+          "ppo"
+        ]
+      },
+      {
+        "text": "need hmo within 31 min nuro 3 weeks",
+        "expected": [
+          "match",
+          "neuro",
+          31,
+          21,
+          "hmo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          31,
+          21,
+          "hmo"
+        ]
+      },
+      {
+        "text": " neuo 8 weeks ppo within 55 min",
+        "expected": [
+          "match",
+          "neuro",
+          55,
+          56,
+          "ppo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          55,
+          56,
+          "ppo"
+        ]
+      },
+      {
+        "text": "need within 79 min neuo 3 weeks hmo",
+        "expected": [
+          "match",
+          "neuro",
+          79,
+          21,
+          "hmo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          79,
+          21,
+          "hmo"
+        ]
+      },
+      {
+        "text": "need cario ... within 51 min ... 1 weeks ... hmo",
+        "expected": [
+          "match",
+          "cardio",
+          51,
+          7,
+          "hmo"
+        ],
+        "got": [
+          "clarify",
+          null,
+          51,
+          7,
+          "hmo"
+        ]
+      }
+    ]
+  }
+}
