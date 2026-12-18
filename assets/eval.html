@@ -1,21 +1,48 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Compass evaluation lab</title><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/app.css"><script defer src="/assets/eval.js"></script></head>
-<body><main class="shell lab">
-<header><a class="brand" href="/"><img src="/assets/mark.svg" alt="">florence</a><span class="pill">Synthetic data only</span></header>
-<div class="eyebrow">Compass · Evaluation lab</div>
-<h1>When does a match fail?</h1>
-<p>Compare decisions on the same fictional families. Reuse a seed to repeat a run, or change the scenario to stress the model. Your search history stays separate.</p>
-<form class="row" id="run">
-<label>Scenario<select id="world"><option value="reference">Reference</option><option value="shared_error">Shared false flags</option><option value="shock">Sudden closures</option><option value="hidden_copies">Hidden duplicates</option><option value="low_access">Low access</option><option value="old">Stale reports</option><option value="sparse">Sparse records</option><option value="clean">Clean data</option></select></label>
-<label>Searches<select id="size"><option>1000</option><option>250</option></select></label>
-<label>Seed<input id="seed" type="number" min="0" max="4294967295" required step="1"></label>
-<button id="go" class="primary">Run study</button>
-<button id="shuffle" type="button">New seed</button>
-</form>
-<p id="status" role="status"></p><div id="out"></div>
-<details><summary>How to interpret this run</summary>
-<p>A hit means that the first office accepts this exact synthetic plan and takes new patients. The ranking comparison forces one lead with family information known. The question comparison allows abstention and missing family information.</p>
-<p>The question experiment requires positive reports and rejects recent authoritative negatives. Choosing an eligible lead earns 40–100 points depending on drive and wait. Each failed lead costs 60 points, a question costs 3, and no lead earns zero. These assumptions are adjustable in the study code.</p>
-<p>The paired interval uses the within-search difference, plus or minus 1.96 standard errors. It describes sampling variation under this simulator. Few differing outcomes can make the approximation unreliable. The Python study covers more cases. These are simulator results and cannot certify real-world access.</p></details>
-</main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Matching study · Florence Compass</title>
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script defer src="/assets/eval.js"></script>
+</head>
+<body>
+<main class="shell lab">
+  <header>
+    <a class="brand" href="/"><img src="/assets/mark.svg" alt="">florence<span class="product">Compass</span></a>
+    <a href="/" class="back">Back to search</a>
+  </header>
+  <p class="kicker">Matching study</p>
+  <h1>Which office would you call first?</h1>
+  <p>Test the ranking and insurance question on the same simulated families. Try stale reports or sudden closures to see where the recommendations break down.</p>
+  <form class="row" id="run">
+    <label>Scenario
+      <select id="world">
+        <option value="reference">Reference</option>
+        <option value="shared_error">Shared errors</option>
+        <option value="shock">Sudden closures</option>
+        <option value="hidden_copies">Hidden duplicates</option>
+        <option value="low_access">Low access</option>
+        <option value="old">Stale reports</option>
+        <option value="sparse">Sparse records</option>
+        <option value="clean">Clean data</option>
+      </select>
+    </label>
+    <label>Searches<select id="size"><option>1000</option><option>250</option></select></label>
+    <label>Seed<input id="seed" type="number" min="0" max="4294967295" required step="1"></label>
+    <button id="go" class="primary">Run study</button>
+    <button id="shuffle" type="button">New seed</button>
+  </form>
+  <p id="status" role="status" class="small"></p>
+  <div id="out"></div>
+  <details><summary>Scoring and uncertainty</summary>
+    <p>An eligible office takes the exact plan and new patients on the search date. In the ranking experiment each method knows the plan and priority and must choose one office. In the question experiment, the parent can be unsure and the system can withhold a recommendation.</p>
+    <p>For the question experiment, a correct suggestion earns 40–100 points depending on travel and wait times. A failed suggestion costs 60 points, a question costs 3 and no suggestion earns zero.</p>
+    <p>To compare methods, subtract their outcomes for each search, then average. The approximate 95% interval uses 1.96 standard errors on either side. It can be unreliable with few differing cases. It describes simulation noise only.</p>
+  </details>
+  <p class="small">Synthetic data only. This study uses no saved searches.</p>
+</main>
+</body>
+</html>

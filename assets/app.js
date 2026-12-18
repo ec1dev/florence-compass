@@ -29,6 +29,7 @@ function render(focus=true, savedSite="") {
   if(focus) {
     const selected=savedSite && [...area.querySelectorAll(".save-office")].find(x=>x.dataset.value===savedSite);
     (selected||area.querySelector("h1"))?.focus();
+    if (!selected && typeof window !== "undefined") window.scrollTo(0, 0);
   }
 }
 async function request(path,body) {
@@ -135,7 +136,7 @@ async function openDrawer(action,value){
     drawer("Saved offices",screens.library(state));
     return;
   }
-  const back=screens.button("library","← Back","","link");
+  const back=screens.button("library","← Back to saved","","link");
   const office=action==="open";
   drawer(office?"Saved office":"Changes",back+"<p>Loading…</p>");
   try {
@@ -161,10 +162,24 @@ document.addEventListener("submit",e=>{
   local(draftKey(),text);
   return send({text});
 });
+async function copyQuestions(target) {
+  // The script stays on this device. Never send it or include the child's name.
+  const area = target.closest(".call");
+  const message = area.querySelector('[role="status"]');
+  const text = area.querySelector(".script").textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    message.textContent = "Copied to clipboard.";
+  } catch {
+    message.textContent = "Select the questions above to copy them.";
+  }
+}
+
 document.addEventListener("click",e=>{
   const target=e.target.closest("[data-action]");
   if(!target||busy)return;
   const {action,value=""}=target.dataset;
+  if(action==="copy")return copyQuestions(target);
   if(action==="reload")return refresh();
   if(action==="refresh")return refresh(true);
   if(!state)return;

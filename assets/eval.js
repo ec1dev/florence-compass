@@ -2,37 +2,62 @@
 const $=s=>document.getElementById(s);
 const pct=x=>(x*100).toFixed(1)+"%";
 const rate=x=>(x*100).toFixed(1);
-const bar=(caption,value)=>`<div class="bars"><strong>${caption}</strong><progress class="bar" aria-label="${caption}" max="1" value="${value}"></progress><span class="value">${pct(value)}</span></div>`;
+const signed=x=>(x>0?"+":"")+rate(x);
+const bar=(caption,value,unit=true,primary=false)=>`
+  <div class="bars ${primary?'active':''}">
+    <div><span>${caption}</span><strong>${unit?pct(value):rate(value)}</strong></div>
+    <progress aria-label="${caption}" max="1" value="${value}"></progress>
+  </div>`;
+
 function fresh(){
   $("seed").value=crypto.getRandomValues(new Uint32Array(1))[0];
 }
-function contrast(v){
-  if(v.better+v.worse===0)return "No difference observed on these draws.";
-  return `Difference of ${rate(v.delta)} percentage points. Approximate 95% paired interval from ${rate(v.lower)} to ${rate(v.upper)} points.`;
+
+function interval(v){
+  if(v.better+v.worse===0) return "No paired outcomes differed.";
+  return `95% paired interval from ${signed(v.lower)} to ${signed(v.upper)} points.`;
 }
+
 function render({rank,ask,paired}){
   const first=paired.filter_vs_fresh;
-  return `<section class="card"><p class="eyebrow">01 · Ranking</p><h2>Eligible first leads</h2>
-    <p>Each method knows the plan and priority and must pick one office. A hit means it accepts the plan and new patients.</p>
-    ${bar("Newest single report",rank.fresh.hit)}${bar("Age-weighted log odds",rank.discount.hit)}
-    ${bar("Time-aware filter",rank.filter.hit)}${bar("Counting copies",rank.all_copies.hit)}
-    <div class="note"><h3>Filter versus newest report</h3>
-      <p class="metric">${first.delta>0?"+":""}${rate(first.delta)} pp</p>
-      <p>The filter gained an eligible first choice in ${first.better} searches and lost one in ${first.worse}. ${contrast(first)}</p></div>
-    <p>The filter predicted ${pct(rank.filter.pred)} success. Actual simulated eligibility was ${pct(rank.filter.hit)}. The Brier score across all offices was ${rank.filter.brier.toFixed(3)}. Lower means smaller squared errors.</p></section>
-    <section class="card"><p class="eyebrow">02 · Clarification</p><h2>What did another question buy?</h2>
-    <p>These policies can decline to suggest a lead. Counts below are per 100 searches.</p>
-    ${Object.entries({none:"Ask nothing",plan:"Ask for a missing plan",switch:"Ask if the first choice changes",evsi:"One-step value of information"}).map(([k,name])=>{
-      const v=ask[k];
-      return `<div class="detail"><h3>${name}</h3>
-        <p>${rate(v.nq)} prompts · ${rate(v.hit)} eligible · ${rate(v.miss)} ineligible · ${rate(Math.max(0,1-v.hit-v.miss))} without a lead</p>
-        <p class="small">${v.net.toFixed(2)} net points per search</p></div>`;
-    }).join("")}
-    <div class="note"><h3>Ask only when the first choice changes</h3>
-    <p class="metric">${rate(paired.questions_saved.delta)} fewer</p>
-    <p>Plan questions saved per 100 searches compared with asking whenever a plan is missing.</p>
-    <p>Eligible first choices · ${contrast(paired.switch_vs_plan)}</p></div>
-    <p class="small">The parent app also checks whether the backup list would change when you expand it. This experiment measures the first choice only.</p></section>`;
+  const saved=paired.questions_saved;
+  const choices=paired.switch_vs_plan;
+  const takeaway=choices.better+choices.worse===0?
+    "Both rules found an eligible first office on exactly the same searches.":
+    `Eligible first choices changed by ${signed(choices.delta)} percentage points. ${interval(choices)}`;
+  return `<section class="card">
+    <h2>Eligible first leads</h2>
+    <p>Can the first office take the plan and new patients? Here each method must choose one.</p>
+    <p class="metric">${signed(first.delta)} <span>percentage points</span></p>
+    <p class="small">Time-aware filter vs. newest report</p>
+    ${bar("Time-aware filter",rank.filter.hit,true,true)}
+    ${bar("Newest single report",rank.fresh.hit)}
+    ${bar("Age-weighted log odds",rank.discount.hit)}
+    ${bar("Counting copies",rank.all_copies.hit)}
+    <p class="reading">The filter gained ${first.better} eligible first choices and lost ${first.worse}. ${interval(first)}</p>
+    <details><summary>How well calibrated was it?</summary>
+      <p>At the first office the filter predicted ${pct(rank.filter.pred)} eligibility. The simulated rate was ${pct(rank.filter.hit)}. The Brier score across all offices was ${rank.filter.brier.toFixed(3)}. Lower scores mean smaller squared errors.</p>
+    </details>
+  </section>
+  <section class="card">
+    <h2>Questions per 100 searches</h2>
+    <p>What if we ask about insurance only when the answer changes the first office?</p>
+    <p class="metric">${rate(saved.delta)} <span>fewer questions</span></p>
+    <p class="small">Compared with asking whenever the plan is missing</p>
+    ${bar("Ask when the first choice changes",ask.switch.nq,false,true)}
+    ${bar("Ask for every missing plan",ask.plan.nq,false)}
+    ${bar("Ask by value of information",ask.evsi.nq,false)}
+    ${bar("Never ask",ask.none.nq,false)}
+    <p class="reading">${takeaway} This experiment scores the first choice only.</p>
+    <details><summary>Compare outcomes and costs</summary>
+      ${Object.entries({switch:"Ask if the choice changes",plan:"Ask for a missing plan",evsi:"Value of information",none:"Never ask"}).map(([k,name])=>{
+        const v=ask[k];
+        return `<div class="detail"><h3>${name}</h3>
+          <p>${rate(v.hit)} eligible · ${rate(v.miss)} ineligible · ${rate(Math.max(0,1-v.hit-v.miss))} without a lead</p>
+          <p class="small">${v.net.toFixed(2)} net points per search</p></div>`;
+      }).join("")}
+    </details>
+  </section>`;
 }
 $("shuffle").onclick=()=>{fresh();$("run").requestSubmit();};
 $("run").onsubmit=async event=>{

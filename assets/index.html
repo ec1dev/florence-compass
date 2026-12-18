@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#fbf8f0">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9f6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111816">
   <title>Find care for Sam · Florence Compass</title>
   <link rel="stylesheet" href="/assets/app.css">
   <link rel="icon" href="/assets/mark.svg">
@@ -14,7 +15,7 @@
 <main class="shell">
   <header>
     <button type="button" class="brand" data-action="home" aria-label="Florence, new search">
-      <img src="/assets/mark.svg" alt="">florence
+      <img src="/assets/mark.svg" alt="">florence<span class="product">Compass</span>
     </button>
     <button type="button" class="saved" id="saved" data-action="library" aria-haspopup="dialog">Saved</button>
   </header>
@@ -22,7 +23,7 @@
   <div id="updates" role="status"></div>
   <section id="content"><p>Opening Sam’s search…</p></section>
   <noscript>Enable JavaScript to use the search.</noscript>
-  <footer>Fictional directory · December 17, 2026<br>No one is contacted. <a href="/eval">Evaluation lab</a></footer>
+  <footer>Fictional offices · Dec 17, 2026 · No calls or messages<br><a href="/eval">Explore the matching study</a></footer>
 </main>
 <dialog id="drawer" aria-labelledby="drawer-title">
   <div class="drawerTitle">
